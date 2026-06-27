@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import StoryArt from '../../components/visual/StoryArt.astro';
+import CtaPair from '../../components/layout/CtaPair.astro';
+import { placeholderCopy } from '../../data/placeholder-copy';
+import { buildPageMetadata, SITE_URL, STUDIO_NAME } from '../../utils/routes/metadata';
+
+const copy = placeholderCopy.curatedSpaces.index;
+const spaces = await getCollection('curated-spaces');
+
+const meta = buildPageMetadata(
+  {
+    title: `Curated Spaces — ${STUDIO_NAME}`,
+    description: copy.intro,
+  },
+  '/curated-spaces'
+);
+
+const schema = {
+  pageUrl: `${SITE_URL}/curated-spaces`,
+  pageName: meta.title,
+  pageDescription: meta.description,
+  pageType: 'CollectionPage' as const,
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Curated Spaces', url: `${SITE_URL}/curated-spaces` },
+  ],
+};
+---
+
+<PageLayout meta={meta} schema={schema} transparentHeader={false} mainClass="page-curated-spaces">
+  <section class="section section--statement theme-light">
+    <div class="container">
+      <p class="text-overline">{copy.overline}</p>
+      <h1 class="text-display-lg headline-editorial">{copy.headline}</h1>
+      <p class="text-body-lg measure" style="margin-top: var(--space-4);">{copy.intro}</p>
+      <p class="text-caption" style="margin-top: var(--space-3);">{copy.disclaimer}</p>
+    </div>
+  </section>
+
+  <section class="section theme-light section--compact page-curated-spaces__list">
+    <div class="container space-list">
+      {
+        spaces.map((space) => (
+          <a href={`/curated-spaces/${space.slug}`} class="space-list__item">
+            <div class="space-list__media">
+              <StoryArt scene="residence" alt={`${space.data.title} — interior vignette`} />
+            </div>
+            <div>
+              <p class="space-list__meta text-overline">
+                {space.data.location} · {space.data.year}
+              </p>
+              <h2 class="space-list__title">{space.data.title}</h2>
+              <p class="text-body">{space.data.description}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section theme-dark section--compact">
+    <div class="container reveal">
+      <CtaPair
+        inverse
+        primary={{ href: '/private-enquiry', label: `${copy.cta.primary} →` }}
+        secondary={{ href: '/bespoke-craftsmanship', label: `${copy.cta.secondary} →` }}
+      />
+    </div>
+  </section>
+</PageLayout>

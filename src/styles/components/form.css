@@ -1,0 +1,67 @@
+.form-luxury {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 36rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-overline);
+  font-weight: 500;
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.field-luxury {
+  border: none;
+  border-bottom: var(--border-hairline);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: max(var(--text-body), 18px);
+  padding: var(--space-3) 0;
+  color: var(--text-primary);
+  border-radius: 0;
+}
+
+.field-luxury:focus {
+  outline: none;
+  border-bottom-color: var(--color-bronze);
+}
+
+.field-luxury:focus-visible {
+  outline: 1px solid var(--color-bronze);
+  outline-offset: 4px;
+}
+
+textarea.field-luxury {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.form-submit {
+  align-self: flex-start;
+  margin-top: var(--space-3);
+  padding: var(--space-3) 0;
+  border: none;
+  border-bottom: 1px solid var(--color-bronze);
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: var(--text-overline);
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+  color: var(--color-bronze);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.form-submit:hover {
+  color: var(--color-bronze-deep);
+}

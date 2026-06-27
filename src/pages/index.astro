@@ -1,0 +1,222 @@
+---
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import HomeHero from '../components/editorial/HomeHero.astro';
+import HomeProcessStrip from '../components/editorial/HomeProcessStrip.astro';
+import PullQuote from '../components/editorial/PullQuote.astro';
+import HorizontalGallery from '../components/editorial/HorizontalGallery.astro';
+import StoryArt from '../components/visual/StoryArt.astro';
+import Link from '../components/layout/Link.astro';
+import CtaPair from '../components/layout/CtaPair.astro';
+import { placeholderCopy } from '../data/placeholder-copy';
+import { ATELIER_PROCESS, PROCESS_NOTE, galleryItems } from '../data/home-gallery';
+import settings from '../data/settings.json';
+import { buildPageMetadata, SITE_URL } from '../utils/routes/metadata';
+import type { StoryScene } from '../utils/visual/story-svg';
+
+const SERVICE_SCENES: StoryScene[] = ['living', 'build', 'workspace', 'design'];
+
+const home = placeholderCopy.home;
+const featured = await getEntry('curated-spaces', settings.home.featuredCuratedSpace);
+const pullQuote = featured?.data.testimonial ?? home.pullQuote;
+
+const meta = buildPageMetadata(
+  {
+    title: `${home.headline} — The Aavro`,
+    description: home.subheadline,
+    ogImage: `${SITE_URL}/og/home.svg`,
+  },
+  '/'
+);
+const schema = {
+  pageUrl: `${SITE_URL}/`,
+  pageName: 'The Aavro — Interior Architecture & Bespoke Craftsmanship',
+  pageDescription: home.subheadline,
+  breadcrumbs: [{ name: 'Home', url: `${SITE_URL}/` }],
+};
+---
+
+<PageLayout meta={meta} schema={schema} mainClass="page-home">
+  <!-- ① Hero — value proposition + USP line, primary CTA -->
+  <HomeHero
+    overline={home.overline}
+    headline={home.headline}
+    subheadline={home.subheadline}
+    ctaHref="/private-enquiry"
+    ctaLabel={home.cta}
+    secondaryCtaHref="/bespoke-craftsmanship"
+    secondaryCtaLabel={home.secondaryCta}
+  />
+
+  <!-- ② USP band — on-site build differentiator + payoff pillars -->
+  <section class="section section--statement theme-light home-usp" aria-labelledby="usp-heading">
+    <div class="container">
+      <div class="home-usp__intro reveal">
+        <p class="text-overline">{home.usp.overline}</p>
+        <h2 id="usp-heading" class="text-display-md home-usp__title">{home.usp.title}</h2>
+        <p class="text-body-lg measure home-usp__body">{home.usp.body}</p>
+      </div>
+      <ul class="home-usp__pillars">
+        {
+          home.usp.pillars.map((pillar) => (
+            <li class="home-usp__pillar reveal">
+              <h3 class="home-usp__pillar-title">{pillar.title}</h3>
+              <p class="home-usp__pillar-body">{pillar.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ③ Process strip — four steps (dark) + honest-sourcing note -->
+  <HomeProcessStrip steps={ATELIER_PROCESS} note={PROCESS_NOTE} overline={home.processOverline} />
+
+  <!-- ④ Services grid — two headline crafts + supporting disciplines -->
+  <section class="section theme-light home-services" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="home-services__header reveal">
+        <p class="text-overline">{home.servicesOverline}</p>
+        <h2 id="services-heading" class="text-display-md home-services__title">
+          {home.servicesTitle}
+        </h2>
+      </div>
+      <div class="home-services__grid">
+        {
+          home.services.map((svc, i) => (
+            <article class="home-services__item reveal" aria-labelledby={`svc-${i}`}>
+              <div class="home-services__diagram">
+                <StoryArt
+                  scene={SERVICE_SCENES[i]}
+                  alt={`${svc.title} — interior vignette`}
+                  aspect="landscape"
+                />
+              </div>
+              <div class="home-services__content">
+                <p class="text-overline home-services__index">{String(i + 1).padStart(2, '0')}</p>
+                <h3 id={`svc-${i}`} class="home-services__title-item text-display-md">{svc.title}</h3>
+                <p class="text-body home-services__body">{svc.body}</p>
+                <p class="home-services__link">
+                  <Link href={svc.href}>{svc.linkLabel} →</Link>
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ What we build on-site — capability list reinforcing the USP -->
+  <section class="section theme-light section--compact home-build" aria-labelledby="build-heading">
+    <div class="container">
+      <div class="home-build__header reveal">
+        <p class="text-overline">{home.build.overline}</p>
+        <h2 id="build-heading" class="text-display-md home-build__title">{home.build.title}</h2>
+        <p class="text-body-lg measure home-build__intro">{home.build.intro}</p>
+      </div>
+      <ul class="home-build__grid">
+        {home.build.items.map((item) => <li class="home-build__item reveal">{item}</li>)}
+      </ul>
+      {'sourcedNote' in home.build && home.build.sourcedNote && (
+        <p class="text-body home-build__note reveal">{home.build.sourcedNote}</p>
+      )}
+    </div>
+  </section>
+
+  <!-- ⑥ Featured case study (dark) -->
+  {
+    featured && (
+      <section class="section theme-dark home-featured" aria-labelledby="featured-space">
+        <div class="container editorial-row reveal">
+          <div>
+            <p class="text-overline">{home.featured.overline}</p>
+            <p class="text-overline home-featured__meta">
+              {featured.data.location} · {featured.data.year}
+            </p>
+            <h2 id="featured-space" class="text-display-md home-featured__title">
+              {featured.data.title}
+            </h2>
+            <p class="text-body home-featured__desc">{featured.data.description}</p>
+            {featured.data.knowsAbout && featured.data.knowsAbout.length > 0 && (
+              <ul class="home-featured__tags" aria-label="Project focus">
+                {featured.data.knowsAbout.map((tag) => (
+                  <li class="home-featured__tag text-caption">{tag}</li>
+                ))}
+              </ul>
+            )}
+            <p class="home-featured__link">
+              <Link href={`/curated-spaces/${featured.slug}`} inverse>
+                {home.featured.linkLabel} →
+              </Link>
+            </p>
+          </div>
+          <div>
+            <StoryArt
+              scene="residence"
+              alt={`${featured.data.title} — interior vignette`}
+              aspect="landscape"
+            />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ⑦ Manifesto — design philosophy + section diagram (credibility) -->
+  <section class="section section--statement theme-light home-manifesto" aria-labelledby="manifesto-heading">
+    <div class="container home-manifesto__grid reveal">
+      <div class="home-manifesto__text">
+        <p class="text-overline">{home.manifestoHeading}</p>
+        <h2 id="manifesto-heading" class="text-display-md home-manifesto__title">
+          {home.manifestoTitle}
+        </h2>
+        <p class="text-body-lg measure home-manifesto__body">{home.manifesto}</p>
+        <p class="home-manifesto__link">
+          <Link href="/the-atelier">{home.manifestoLinkLabel} →</Link>
+        </p>
+      </div>
+      <div class="home-manifesto__media">
+        <StoryArt scene="design" alt="Material and proportion study before build" aspect="landscape" />
+        <p class="home-manifesto__diagram-caption text-caption">{home.manifestoCaption}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ Story gallery — vignettes until project photography is ready -->
+  <section class="section theme-light section--compact home-gallery" aria-labelledby="gallery-heading">
+    <div class="container reveal">
+      <div class="home-gallery__header">
+        <div>
+          <p class="text-overline">{home.gallery.overline}</p>
+          <h2 id="gallery-heading" class="text-display-md home-gallery__title">
+            {home.gallery.title}
+          </h2>
+          <p class="text-body home-gallery__intro">{home.gallery.intro}</p>
+        </div>
+        <p class="home-gallery__link">
+          <Link href="/curated-spaces">{home.gallery.linkLabel} →</Link>
+        </p>
+      </div>
+      <HorizontalGallery items={galleryItems} />
+    </div>
+  </section>
+
+  <!-- ⑨ Trust strip — qualitative reassurances (replace with real figures later) -->
+  <section class="section--compact theme-light home-trust" aria-label="Why work with us">
+    <div class="container">
+      <ul class="home-trust__list">
+        {home.trust.items.map((item) => <li class="home-trust__item reveal">{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ⑩ Pull quote + dual CTA (dark) -->
+  <PullQuote quote={pullQuote.quote} attribution={pullQuote.attribution} compact>
+    <CtaPair
+      inverse
+      primary={{ href: '/private-enquiry', label: `${home.cta} →` }}
+      secondary={{ href: '/curated-spaces', label: `${home.closingCta.secondaryLabel} →` }}
+    />
+  </PullQuote>
+</PageLayout>

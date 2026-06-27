@@ -1,0 +1,53 @@
+---
+import settings from '../../data/settings.json';
+
+const { contact, social, studioName } = settings;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <p class="site-footer__wordmark">{studioName}</p>
+        <p class="text-body" style="color: var(--color-stone); max-width: 32ch;">
+          {settings.tagline}
+        </p>
+      </div>
+      <div>
+        <p class="site-footer__label">Navigate</p>
+        <ul class="site-footer__nav">
+          {
+            settings.navigation.slice(0, 4).map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="site-footer__label">Atelier</p>
+        <address style="font-style: normal; line-height: 1.75;">
+          <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+          {contact.phone}<br />
+          {contact.address}
+        </address>
+      </div>
+    </div>
+    <p class="site-footer__copy">
+      © {year} {studioName}. By appointment.
+      {
+        social.instagram && (
+          <>
+            {' '}
+            ·{' '}
+            <a href={social.instagram} rel="noopener noreferrer">
+              Instagram
+            </a>
+          </>
+        )
+      }
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { buildPageMetadata, STUDIO_NAME } from '../../utils/routes/metadata';
+
+const meta = buildPageMetadata(
+  {
+    title: `Privacy Policy — ${STUDIO_NAME}`,
+    description: 'Privacy policy for The Aavro website.',
+    noindex: true,
+  },
+  '/legal/privacy'
+);
+---
+
+<PageLayout meta={meta} transparentHeader={false}>
+  <section class="section theme-light">
+    <div class="container measure">
+      <h1 class="text-display-md">Privacy Policy</h1>
+      <p class="text-body" style="margin-top: var(--space-4);">
+        This policy will be published prior to launch. Enquiries submitted through our private
+        enquiry form are used solely to respond to your project enquiry.
+      </p>
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,21 @@
+---
+import Link from './Link.astro';
+import settings from '../../data/settings.json';
+
+const nav = settings.navigation;
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="site-nav" aria-label="Primary">
+  <ul class="nav-desktop">
+    {
+      nav.map((item) => (
+        <li>
+          <Link href={item.href} class={currentPath === item.href ? 'is-active' : ''}>
+            {item.label}
+          </Link>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

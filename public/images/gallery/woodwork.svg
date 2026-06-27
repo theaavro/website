@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" class="diagram-svg diagram-svg--story">
+    <defs>
+      <linearGradient id="st5-bg" x1="0" y1="0" x2="0.2" y2="1">
+        <stop offset="0%" stop-color="#fdfdfc"/>
+        <stop offset="55%" stop-color="#f6f7f4"/>
+        <stop offset="100%" stop-color="#ecedf2"/>
+      </linearGradient>
+      <linearGradient id="st5-floor" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#d9d4cc" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#d4d9e4" stop-opacity="0.35"/>
+      </linearGradient>
+      <radialGradient id="st5-sun" cx="0.18" cy="0.22" r="0.72">
+        <stop offset="0%" stop-color="#fff8ee" stop-opacity="0.72"/>
+        <stop offset="45%" stop-color="#8ea3ff" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#8ea3ff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="st5-wood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c8bdb0"/>
+        <stop offset="100%" stop-color="#a69686"/>
+      </linearGradient>
+      <filter id="st5-soft" x="-8%" y="-8%" width="116%" height="116%">
+        <feGaussianBlur stdDeviation="6" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <rect width="480" height="600" fill="url(#st5-bg)"/>
+    
+    <rect x="0" y="0" width="480" height="348" fill="#ebe7e2"/>
+    <polygon points="0,348 480,348 480,600 0,600" fill="url(#st5-floor)"/>
+    <polygon points="0,348 480,348 441.6,528 38.4,528" fill="#d9d4cc" opacity="0.28"/>
+    <circle cx="48" cy="108" r="348" fill="url(#st5-sun)"/>
+    <rect x="19.2" y="60" width="105.6" height="228" rx="2" fill="#fdfdfc" opacity="0.85"/>
+    <rect x="21.599999999999998" y="63" width="100.8" height="222" rx="2" fill="#fff8ee" opacity="0.35"/>
+    
+    
+    <rect x="96" y="228" width="249.60000000000002" height="156" rx="3" fill="url(#st5-wood)" opacity="0.92"/>
+    <rect x="110.976" y="240.48" width="219.64800000000002" height="131.04" rx="2" fill="#c8bdb0" opacity="0.22"/>
+  
+    <circle cx="345.59999999999997" cy="330" r="38.4" fill="#ff5d3b" opacity="0.14"/>
+    <rect x="355.2" y="312" width="19.2" height="72" rx="1" fill="#a69686" opacity="0.45"/>
+  
+    <rect x="0" y="552" width="480" height="48" fill="#14161d" opacity="0.04"/>
+  
+  </svg>

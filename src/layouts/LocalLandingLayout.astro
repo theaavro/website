@@ -1,0 +1,18 @@
+---
+import PageLayout from './PageLayout.astro';
+import type { PageMetadata } from '../utils/routes/metadata';
+import type { SchemaGraphOptions } from '../utils/schema';
+
+interface Props {
+  meta: PageMetadata;
+  schema?: SchemaGraphOptions;
+}
+
+const { meta, schema } = Astro.props;
+---
+
+<PageLayout meta={meta} schema={schema} transparentHeader={false}>
+  <article class="local-landing">
+    <slot />
+  </article>
+</PageLayout>

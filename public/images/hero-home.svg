@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067" viewBox="0 0 1600 1067" role="img" aria-label="Interior with natural light and custom woodwork">
+  <defs>
+    <linearGradient id="hero-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="55%" stop-color="#F5F0EB"/>
+      <stop offset="100%" stop-color="#EDE6DC"/>
+    </linearGradient>
+    <linearGradient id="hero-floor" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C9B99A" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#8B7355" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1067" fill="url(#hero-sky)"/>
+  <rect y="720" width="1600" height="347" fill="url(#hero-floor)"/>
+  <rect x="0" y="180" width="520" height="640" fill="#1A1A1A" opacity="0.07"/>
+  <rect x="120" y="260" width="280" height="480" fill="#8B7355" opacity="0.12"/>
+  <rect x="680" y="220" width="720" height="12" fill="#C9B99A" opacity="0.5"/>
+  <rect x="680" y="320" width="480" height="6" fill="#9A9590" opacity="0.35"/>
+  <rect x="680" y="380" width="560" height="6" fill="#9A9590" opacity="0.2"/>
+  <circle cx="1320" cy="160" r="120" fill="#C9B99A" opacity="0.18"/>
+</svg>

@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PieceHero from '../../components/craftsmanship/PieceHero.astro';
+import MaterialsList from '../../components/craftsmanship/MaterialsList.astro';
+import SpecsTable from '../../components/craftsmanship/SpecsTable.astro';
+import CtaPair from '../../components/layout/CtaPair.astro';
+import { buildPageMetadata, SITE_URL } from '../../utils/routes/metadata';
+
+export async function getStaticPaths() {
+  const pieces = await getCollection('bespoke-craftsmanship');
+  return pieces.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const pageUrl = `${SITE_URL}/bespoke-craftsmanship/${entry.slug}`;
+
+const meta = buildPageMetadata(
+  {
+    title: entry.data.seo.title,
+    description: entry.data.seo.description,
+  },
+  `/bespoke-craftsmanship/${entry.slug}`
+);
+
+const schema = {
+  pageUrl,
+  pageName: entry.data.seo.title,
+  pageDescription: entry.data.seo.description,
+  product: {
+    name: entry.data.title,
+    description: entry.data.description,
+    image: `${SITE_URL}/og/default.svg`,
+    material: entry.data.materials,
+    sku: entry.slug,
+  },
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Bespoke Craftsmanship', url: `${SITE_URL}/bespoke-craftsmanship` },
+    { name: entry.data.title, url: pageUrl },
+  ],
+};
+---
+
+<PageLayout meta={meta} schema={schema} transparentHeader={false}>
+  <article>
+    <PieceHero
+      tagline={entry.data.tagline}
+      title={entry.data.title}
+      description={entry.data.description}
+      scene="build"
+      imageAlt={`${entry.data.title} — craftsmanship vignette`}
+    >
+      <SpecsTable
+        specs={[
+          { label: 'Dimensions', value: entry.data.dimensions },
+          { label: 'Lead time', value: entry.data.leadTime },
+        ]}
+      />
+    </PieceHero>
+
+    <section class="section theme-dark section--compact">
+      <div class="container reveal">
+        <MaterialsList materials={entry.data.materials} />
+        {
+          entry.data.knowsAbout && (
+            <p class="text-caption" style="margin-top: var(--space-4);">
+              {entry.data.knowsAbout.join(' · ')}
+            </p>
+          )
+        }
+      </div>
+    </section>
+
+    <section class="section theme-light section--compact">
+      <div class="container measure text-body reveal">
+        <Content />
+      </div>
+    </section>
+
+    <section class="section theme-light section--compact">
+      <div class="container reveal">
+        <CtaPair
+          primary={{ href: '/private-enquiry', label: 'Book a consultation →' }}
+          secondary={{ href: '/curated-spaces', label: 'View curated spaces →' }}
+        />
+      </div>
+    </section>
+  </article>
+</PageLayout>

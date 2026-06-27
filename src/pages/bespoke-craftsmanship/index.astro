@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import StoryArt from '../../components/visual/StoryArt.astro';
+import CtaPair from '../../components/layout/CtaPair.astro';
+import { placeholderCopy } from '../../data/placeholder-copy';
+import { buildPageMetadata, SITE_URL, STUDIO_NAME } from '../../utils/routes/metadata';
+
+const copy = placeholderCopy.bespokeCraftsmanship.index;
+const pieces = await getCollection('bespoke-craftsmanship');
+
+const meta = buildPageMetadata(
+  {
+    title: `Bespoke Craftsmanship — ${STUDIO_NAME}`,
+    description: copy.intro,
+  },
+  '/bespoke-craftsmanship'
+);
+
+const schema = {
+  pageUrl: `${SITE_URL}/bespoke-craftsmanship`,
+  pageName: meta.title,
+  pageDescription: meta.description,
+  pageType: 'CollectionPage' as const,
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Bespoke Craftsmanship', url: `${SITE_URL}/bespoke-craftsmanship` },
+  ],
+};
+---
+
+<PageLayout meta={meta} schema={schema} transparentHeader={false}>
+  <section class="section theme-light">
+    <div class="container">
+      <p class="text-overline">{copy.overline}</p>
+      <h1 class="text-display-lg headline-editorial">{copy.headline}</h1>
+      <p class="text-body-lg measure" style="margin-top: var(--space-4);">{copy.intro}</p>
+    </div>
+  </section>
+
+  <section class="section theme-light section--compact">
+    <div class="container space-list">
+      {
+        pieces.map((piece) => (
+          <a href={`/bespoke-craftsmanship/${piece.slug}`} class="space-list__item">
+            <div class="space-list__media">
+              <StoryArt scene="build" alt={`${piece.data.title} — craftsmanship vignette`} />
+            </div>
+            <div>
+              <p class="text-overline">{piece.data.tagline}</p>
+              <h2 class="space-list__title">{piece.data.title}</h2>
+              <p class="text-body">{piece.data.description}</p>
+              <p class="text-caption" style="margin-top: var(--space-3);">
+                {piece.data.materials.join(' · ')}
+              </p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section theme-dark section--compact">
+    <div class="container reveal">
+      <CtaPair
+        inverse
+        primary={{ href: '/private-enquiry', label: `${copy.cta.primary} →` }}
+        secondary={{ href: '/curated-spaces', label: `${copy.cta.secondary} →` }}
+      />
+    </div>
+  </section>
+</PageLayout>

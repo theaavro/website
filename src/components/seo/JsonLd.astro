@@ -1,0 +1,13 @@
+---
+import type { SchemaGraphOptions } from '../../utils/schema';
+import { buildSchemaGraph } from '../../utils/schema';
+
+interface Props {
+  schema: SchemaGraphOptions;
+}
+
+const { schema } = Astro.props;
+const graph = buildSchemaGraph(schema);
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />

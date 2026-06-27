@@ -1,0 +1,29 @@
+---
+import { storySvg, type StoryScene } from '../../utils/visual/story-svg';
+
+interface Props {
+  scene: StoryScene;
+  alt: string;
+  aspect?: 'landscape' | 'portrait' | 'swatch';
+}
+
+const { scene, alt, aspect = 'swatch' } = Astro.props;
+
+const isPortrait = aspect === 'portrait';
+const isLandscape = aspect === 'landscape';
+const width = isPortrait ? 720 : isLandscape ? 1200 : 480;
+const height = isPortrait ? 900 : isLandscape ? 800 : 600;
+const svg = storySvg(scene, width, height);
+---
+
+<figure
+  class:list={[
+    'diagram-art',
+    'diagram-art--story',
+    isPortrait && 'diagram-art--portrait',
+    !isPortrait && !isLandscape && 'diagram-art--swatch',
+  ]}
+  role="img"
+  aria-label={alt}
+  set:html={svg}
+/>

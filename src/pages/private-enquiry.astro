@@ -1,0 +1,39 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import EnquiryForm from '../components/ui/EnquiryForm.astro';
+import { placeholderCopy } from '../data/placeholder-copy';
+import { buildPageMetadata, SITE_URL, STUDIO_NAME } from '../utils/routes/metadata';
+
+const copy = placeholderCopy.privateEnquiry;
+
+const meta = buildPageMetadata(
+  {
+    title: `Private Enquiry — ${STUDIO_NAME}`,
+    description: copy.metaDescription,
+  },
+  '/private-enquiry'
+);
+
+const schema = {
+  pageUrl: `${SITE_URL}/private-enquiry`,
+  pageName: meta.title,
+  pageDescription: meta.description,
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Private Enquiry', url: `${SITE_URL}/private-enquiry` },
+  ],
+};
+---
+
+<PageLayout meta={meta} schema={schema} transparentHeader={false}>
+  <section class="section theme-light">
+    <div class="container">
+      <p class="text-overline">{copy.overline}</p>
+      <h1 class="text-display-lg headline-editorial measure">{copy.headline}</h1>
+      <p class="text-body measure" style="margin-top: var(--space-4); margin-bottom: var(--space-6);">
+        {copy.intro}
+      </p>
+      <EnquiryForm submitLabel={copy.formSubmit} />
+    </div>
+  </section>
+</PageLayout>

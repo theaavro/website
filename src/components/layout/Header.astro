@@ -1,0 +1,76 @@
+---
+import Nav from './Nav.astro';
+import settings from '../../data/settings.json';
+
+const nav = settings.navigation;
+---
+
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="wordmark">{settings.wordmark}</a>
+    <Nav />
+    <button
+      type="button"
+      class="nav-toggle"
+      id="nav-toggle"
+      aria-expanded="false"
+      aria-controls="nav-mobile"
+    >
+      <span class="nav-toggle__label">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true" hidden>
+  <ul class="nav-mobile__list">
+    {
+      nav.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('nav-toggle');
+  const mobileNav = document.getElementById('nav-mobile');
+  const mobileLinks = mobileNav?.querySelectorAll('a');
+
+  const setMenuOpen = (open: boolean) => {
+    if (!mobileNav || !toggle) return;
+    mobileNav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    mobileNav.setAttribute('aria-hidden', String(!open));
+    if (open) {
+      mobileNav.removeAttribute('hidden');
+    } else {
+      mobileNav.setAttribute('hidden', '');
+    }
+    document.body.classList.toggle('nav-open', open);
+  };
+
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 16);
+    if (mobileNav?.classList.contains('is-open')) {
+      setMenuOpen(false);
+    }
+  };
+
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = !mobileNav?.classList.contains('is-open');
+    setMenuOpen(isOpen);
+  });
+
+  mobileLinks?.forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('astro:after-swap', onScroll);
+</script>

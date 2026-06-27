@@ -1,0 +1,20 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { PageMetadata } from '../utils/routes/metadata';
+import type { SchemaGraphOptions } from '../utils/schema';
+
+interface Props {
+  meta: PageMetadata;
+  schema?: SchemaGraphOptions;
+  transparentHeader?: boolean;
+  mainClass?: string;
+}
+
+const { meta, schema, transparentHeader, mainClass = '' } = Astro.props;
+---
+
+<BaseLayout meta={meta} schema={schema} transparentHeader={transparentHeader}>
+  <main id="main" class={mainClass}>
+    <slot />
+  </main>
+</BaseLayout>

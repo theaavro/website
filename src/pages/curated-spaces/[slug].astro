@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import PullQuote from '../../components/editorial/PullQuote.astro';
+import StoryArt from '../../components/visual/StoryArt.astro';
+import ImageSpread from '../../components/editorial/ImageSpread.astro';
+import CtaPair from '../../components/layout/CtaPair.astro';
+import { buildPageMetadata, SITE_URL } from '../../utils/routes/metadata';
+
+export async function getStaticPaths() {
+  const spaces = await getCollection('curated-spaces');
+  return spaces.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const pageUrl = `${SITE_URL}/curated-spaces/${entry.slug}`;
+
+const meta = buildPageMetadata(
+  {
+    title: entry.data.seo.title,
+    description: entry.data.seo.description,
+  },
+  `/curated-spaces/${entry.slug}`
+);
+
+const schema = {
+  pageUrl,
+  pageName: entry.data.seo.title,
+  pageDescription: entry.data.seo.description,
+  creativeWork: {
+    name: entry.data.title,
+    description: entry.data.description,
+    image: [`${SITE_URL}/og/default.svg`],
+    dateCreated: String(entry.data.year),
+    location: entry.data.location,
+  },
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Curated Spaces', url: `${SITE_URL}/curated-spaces` },
+    { name: entry.data.title, url: pageUrl },
+  ],
+};
+---
+
+<CaseStudyLayout
+  meta={meta}
+  schema={schema}
+  location={entry.data.location}
+  year={entry.data.year}
+>
+  <section class="section theme-light">
+    <div class="container editorial-row">
+      <div class="reveal">
+        <p class="text-overline">{entry.data.location} · {entry.data.year}</p>
+        <h1 class="text-display-lg headline-editorial">{entry.data.title}</h1>
+        <p class="text-body-lg" style="margin-top: var(--space-4);">{entry.data.description}</p>
+        {
+          entry.data.knowsAbout && (
+            <ul class="text-caption" style="list-style: none; margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2);">
+              {entry.data.knowsAbout.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <div>
+        <StoryArt scene="residence" alt={`${entry.data.title} — interior vignette`} aspect="landscape" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-light section--compact">
+    <div class="container measure text-body reveal">
+      <Content />
+    </div>
+  </section>
+
+  <div class="container">
+    <ImageSpread alt={`${entry.data.title} — interior detail`} scene="design" variant="inset-right" />
+  </div>
+
+  {
+    entry.data.testimonial && (
+      <PullQuote
+        quote={entry.data.testimonial.quote}
+        attribution={entry.data.testimonial.attribution}
+      />
+    )
+  }
+
+  <section class="section theme-light section--compact">
+    <div class="container reveal">
+      <CtaPair
+        primary={{ href: '/private-enquiry', label: 'Book a consultation →' }}
+        secondary={{ href: '/bespoke-craftsmanship/console-piece', label: 'Related craftsmanship →' }}
+      />
+    </div>
+  </section>
+</CaseStudyLayout>

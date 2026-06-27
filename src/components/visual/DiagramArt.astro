@@ -1,0 +1,30 @@
+---
+import type { DiagramKind } from '../../utils/visual/diagram-svg';
+import { diagramSvg } from '../../utils/visual/diagram-svg';
+
+interface Props {
+  kind: DiagramKind;
+  alt: string;
+  dark?: boolean;
+  aspect?: 'landscape' | 'portrait' | 'swatch';
+}
+
+const { kind, alt, dark = false, aspect = 'landscape' } = Astro.props;
+
+const isSwatch = aspect === 'swatch' || ['teak', 'marble', 'oak', 'plaster', 'walnut'].includes(kind);
+const width = isSwatch ? 480 : aspect === 'portrait' ? 720 : 1200;
+const height = isSwatch ? 600 : aspect === 'portrait' ? 900 : 800;
+const svg = diagramSvg(kind, width, height);
+---
+
+<figure
+  class:list={[
+    'diagram-art',
+    dark && 'diagram-art--dark',
+    isSwatch && 'diagram-art--swatch',
+    aspect === 'portrait' && 'diagram-art--portrait',
+  ]}
+  role="img"
+  aria-label={alt}
+  set:html={svg}
+/>

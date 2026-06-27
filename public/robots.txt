@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /curated-spaces/
+Allow: /bespoke-craftsmanship/
+Allow: /private-residences/
+
+Sitemap: https://www.theaavro.com/sitemap.xml

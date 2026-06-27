@@ -1,0 +1,54 @@
+---
+interface Props {
+  overline?: string;
+  headline: string;
+  subheadline?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  class?: string;
+  reveal?: boolean;
+}
+
+const {
+  overline,
+  headline,
+  subheadline,
+  imageSrc,
+  imageAlt = '',
+  class: className = '',
+  reveal = false,
+} = Astro.props;
+
+const contentClass = reveal ? 'hero-editorial__content reveal' : 'hero-editorial__content';
+---
+
+<section class={`hero-editorial theme-light ${className}`} aria-labelledby="hero-headline">
+  <div class="container hero-editorial__grid hero-editorial__grid--home">
+    <div class={contentClass}>
+      {overline && <p class="text-overline">{overline}</p>}
+      <h1 id="hero-headline" class="text-display-xl headline-editorial">
+        {headline}
+      </h1>
+      {subheadline && <p class="text-body-lg measure" style="margin-top: var(--space-4);">{subheadline}</p>}
+      <slot />
+    </div>
+    <div class="hero-editorial__media generative-media">
+      <slot name="media">
+        {
+          imageSrc ? (
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              class="image-editorial"
+              width="1200"
+              height="800"
+              fetchpriority="high"
+            />
+          ) : (
+            <div class="image-placeholder" role="img" aria-label="Interior photograph placeholder" />
+          )
+        }
+      </slot>
+    </div>
+  </div>
+</section>

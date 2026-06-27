@@ -1,0 +1,13 @@
+.page-curated-spaces .section--statement {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.page-curated-spaces__list {
+  padding-top: 0;
+}
+
+.page-curated-spaces .space-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}

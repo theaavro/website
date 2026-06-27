@@ -1,0 +1,30 @@
+---
+import StoryArt from '../visual/StoryArt.astro';
+import type { GalleryItem } from '../../data/home-gallery';
+
+interface Props {
+  items: GalleryItem[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+---
+
+<div class={`horizontal-gallery-wrap ${className}`}>
+  <div class="horizontal-gallery" role="region" aria-label="Project vignettes">
+    {
+      items.map((item) => (
+        <figure class="horizontal-gallery__item">
+          {
+            item.image ? (
+              <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+            ) : item.scene ? (
+              <StoryArt scene={item.scene} alt={item.alt} />
+            ) : null
+          }
+          <figcaption class="horizontal-gallery__caption text-caption">{item.label}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</div>

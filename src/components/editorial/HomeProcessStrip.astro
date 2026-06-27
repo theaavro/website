@@ -1,0 +1,32 @@
+---
+interface Step {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  steps: Step[];
+  note?: string;
+  overline?: string;
+}
+
+const { steps, note, overline = 'How we work' } = Astro.props;
+---
+
+<section class="home-process theme-dark" aria-label="How we work">
+  <div class="container">
+    <p class="text-overline home-process__overline">{overline}</p>
+    <ol class="home-process__list">
+      {
+        steps.map((step, i) => (
+          <li class="home-process__item reveal">
+            <span class="home-process__index text-overline">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="home-process__title">{step.title}</h3>
+            <p class="home-process__desc">{step.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+    {note && <p class="home-process__note reveal">{note}</p>}
+  </div>
+</section>

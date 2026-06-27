@@ -1,0 +1,32 @@
+---
+import DiagramArt from '../visual/DiagramArt.astro';
+import type { DiagramKind } from '../../utils/visual/diagram-svg';
+
+interface Props {
+  overline: string;
+  headline: string;
+  intro?: string;
+  diagram?: DiagramKind;
+  imageAlt?: string;
+}
+
+const { overline, headline, intro, diagram = 'landing', imageAlt = '' } = Astro.props;
+---
+
+<section class="section theme-light local-landing-hero" aria-labelledby="landing-headline">
+  <div class="container hero-editorial__grid">
+    <div class="hero-editorial__content">
+      <p class="text-overline">{overline}</p>
+      <h1 id="landing-headline" class="text-display-lg headline-editorial">{headline}</h1>
+      {intro && (
+        <p class="text-body-lg measure" style="margin-top: var(--space-4);">
+          {intro}
+        </p>
+      )}
+      <slot />
+    </div>
+    <div class="hero-editorial__media">
+      <DiagramArt kind={diagram} alt={imageAlt || headline} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import type { GalleryVariant } from '../../utils/visual/diagram-svg';
+import DiagramArt from './DiagramArt.astro';
+
+interface Props {
+  variant: GalleryVariant;
+  alt: string;
+}
+
+const { variant, alt } = Astro.props;
+---
+
+<DiagramArt kind={variant} alt={alt} aspect="swatch" />

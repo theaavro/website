@@ -1,0 +1,28 @@
+---
+import type { StoryScene } from '../../utils/visual/story-svg';
+import StoryArt from '../visual/StoryArt.astro';
+
+interface Props {
+  tagline?: string;
+  title: string;
+  description: string;
+  scene?: StoryScene;
+  imageAlt: string;
+}
+
+const { tagline, title, description, scene = 'build', imageAlt } = Astro.props;
+---
+
+<section class="section theme-light piece-hero">
+  <div class="container editorial-row">
+    <div>
+      {tagline && <p class="text-overline">{tagline}</p>}
+      <h1 class="text-display-lg headline-editorial">{title}</h1>
+      <p class="text-body-lg" style="margin-top: var(--space-4);">{description}</p>
+      <slot />
+    </div>
+    <div>
+      <StoryArt scene={scene} alt={imageAlt} aspect="landscape" />
+    </div>
+  </div>
+</section>

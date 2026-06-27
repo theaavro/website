@@ -1,0 +1,43 @@
+.diagram-art {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--image-radius);
+  background: var(--color-ivory);
+  border: var(--border-hairline);
+  box-shadow: var(--shadow-ambient);
+}
+
+.diagram-art--dark {
+  background: var(--color-parchment);
+  border-color: color-mix(in srgb, var(--color-champagne) 50%, transparent);
+}
+
+.diagram-art--swatch {
+  aspect-ratio: 4 / 5;
+  background: var(--color-ivory);
+}
+
+.diagram-art--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.diagram-art :global(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram-art--story {
+  background: transparent;
+  border: none;
+  box-shadow: var(--shadow-ambient);
+}
+
+.diagram-art :global(.diagram-svg--story) {
+  filter: none;
+}
+
+.diagram-art :global(.diagram-svg--editorial) {
+  filter: sepia(0.03) saturate(1.04);
+}

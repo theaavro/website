@@ -1,0 +1,24 @@
+{
+  "studioName": "The Aavro",
+  "tagline": "Interior architecture & bespoke craftsmanship",
+  "wordmark": "The Aavro",
+  "contact": {
+    "email": "enquiries@theaavro.com",
+    "phone": "+91 20 XXXX XXXX",
+    "address": "By appointment"
+  },
+  "social": {
+    "instagram": "https://instagram.com/theaavro",
+    "linkedin": "https://linkedin.com/company/the-aavro"
+  },
+  "home": {
+    "featuredCuratedSpace": "residence-study-a"
+  },
+  "navigation": [
+    { "label": "The Atelier", "href": "/the-atelier" },
+    { "label": "Curated Spaces", "href": "/curated-spaces" },
+    { "label": "Bespoke Craftsmanship", "href": "/bespoke-craftsmanship" },
+    { "label": "The Journal", "href": "/the-journal" },
+    { "label": "Private Enquiry", "href": "/private-enquiry" }
+  ]
+}

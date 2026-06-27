@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import CtaPair from '../../components/layout/CtaPair.astro';
+import { placeholderCopy } from '../../data/placeholder-copy';
+import { buildPageMetadata, SITE_URL, STUDIO_NAME } from '../../utils/routes/metadata';
+
+const copy = placeholderCopy.theJournal;
+const posts = await getCollection('the-journal');
+const sorted = posts.sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
+);
+
+const meta = buildPageMetadata(
+  {
+    title: `The Journal — ${STUDIO_NAME}`,
+    description: copy.metaDescription,
+  },
+  '/the-journal'
+);
+
+const schema = {
+  pageUrl: `${SITE_URL}/the-journal`,
+  pageName: meta.title,
+  pageDescription: meta.description,
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'The Journal', url: `${SITE_URL}/the-journal` },
+  ],
+};
+---
+
+<PageLayout meta={meta} schema={schema} transparentHeader={false}>
+  <section class="section theme-light">
+    <div class="container">
+      <p class="text-overline">{copy.overline}</p>
+      <h1 class="text-display-lg headline-editorial">{copy.headline}</h1>
+      <p class="text-body-lg measure" style="margin-top: var(--space-4);">{copy.intro}</p>
+    </div>
+  </section>
+
+  <section class="section theme-light section--compact">
+    <div class="container">
+      <ul class="journal-index">
+        {
+          sorted.map((post) => (
+            <li class="journal-index__item reveal">
+              <time class="text-overline" datetime={post.data.publishDate.toISOString()}>
+                {post.data.publishDate.toLocaleDateString('en-IN', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </time>
+              <a href={`/the-journal/${post.slug}`} class="journal-index__title">
+                {post.data.title}
+              </a>
+              <p class="text-body" style="color: var(--text-secondary); margin-top: var(--space-2);">
+                {post.data.description}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section theme-dark section--compact">
+    <div class="container reveal">
+      <CtaPair
+        inverse
+        primary={{ href: '/private-enquiry', label: `${copy.cta.primary} →` }}
+        secondary={{ href: '/the-atelier', label: `${copy.cta.secondary} →` }}
+      />
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .journal-index {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    max-width: var(--measure);
+  }
+
+  .journal-index__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-display-md);
+    font-weight: 300;
+    text-decoration: none;
+    color: var(--text-primary);
+    margin-top: var(--space-2);
+  }
+
+  .journal-index__title:hover {
+    color: var(--color-bronze);
+  }
+</style>

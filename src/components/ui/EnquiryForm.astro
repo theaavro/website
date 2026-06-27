@@ -1,0 +1,67 @@
+---
+interface Props {
+  submitLabel?: string;
+}
+
+const { submitLabel = 'Submit private enquiry' } = Astro.props;
+---
+
+<form class="form-luxury" id="enquiry-form" name="private-enquiry" method="POST" data-netlify="true" novalidate>
+  <input type="hidden" name="form-name" value="private-enquiry" />
+  <p id="form-success" class="text-body" hidden role="status">
+    Thank you. We will respond within two business days.
+  </p>
+
+  <div id="form-fields">
+    <div class="field-group">
+      <label class="field-label" for="name">Name</label>
+      <input class="field-luxury" type="text" id="name" name="name" required autocomplete="name" />
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="email">Email</label>
+      <input
+        class="field-luxury"
+        type="email"
+        id="email"
+        name="email"
+        required
+        autocomplete="email"
+      />
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="sector">Property or project</label>
+      <input class="field-luxury" type="text" id="sector" name="sector" />
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="message">Your project</label>
+      <textarea class="field-luxury" id="message" name="message" required></textarea>
+    </div>
+
+    <button type="submit" class="form-submit">{submitLabel}</button>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
+  const success = document.getElementById('form-success');
+  const fields = document.getElementById('form-fields');
+
+  form?.addEventListener('submit', (event) => {
+    const email = (form.querySelector('#email') as HTMLInputElement).value;
+    const message = (form.querySelector('#message') as HTMLTextAreaElement).value;
+
+    if (!email.includes('@') || message.trim().length < 10) {
+      event.preventDefault();
+      return;
+    }
+
+    if (import.meta.env.DEV) {
+      event.preventDefault();
+      fields?.setAttribute('hidden', '');
+      success?.removeAttribute('hidden');
+    }
+  });
+</script>

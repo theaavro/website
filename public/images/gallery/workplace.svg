@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" class="diagram-svg diagram-svg--story">
+    <defs>
+      <linearGradient id="st2-bg" x1="0" y1="0" x2="0.2" y2="1">
+        <stop offset="0%" stop-color="#fdfdfc"/>
+        <stop offset="55%" stop-color="#f6f7f4"/>
+        <stop offset="100%" stop-color="#ecedf2"/>
+      </linearGradient>
+      <linearGradient id="st2-floor" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#d9d4cc" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#d4d9e4" stop-opacity="0.35"/>
+      </linearGradient>
+      <radialGradient id="st2-sun" cx="0.18" cy="0.22" r="0.72">
+        <stop offset="0%" stop-color="#fff8ee" stop-opacity="0.72"/>
+        <stop offset="45%" stop-color="#8ea3ff" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#8ea3ff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="st2-wood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c8bdb0"/>
+        <stop offset="100%" stop-color="#a69686"/>
+      </linearGradient>
+      <filter id="st2-soft" x="-8%" y="-8%" width="116%" height="116%">
+        <feGaussianBlur stdDeviation="6" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <rect width="480" height="600" fill="url(#st2-bg)"/>
+    
+    <rect x="0" y="0" width="480" height="348" fill="#e8ebf2"/>
+    <polygon points="0,348 480,348 480,600 0,600" fill="url(#st2-floor)"/>
+    <polygon points="0,348 480,348 441.6,528 38.4,528" fill="#d4d9e4" opacity="0.28"/>
+    <circle cx="345.59999999999997" cy="84.00000000000001" r="330" fill="url(#st2-sun)"/>
+    <rect x="19.2" y="60" width="105.6" height="228" rx="2" fill="#fdfdfc" opacity="0.85"/>
+    <rect x="21.599999999999998" y="63" width="100.8" height="222" rx="2" fill="#fff8ee" opacity="0.35"/>
+    
+    
+    <rect x="28.799999999999997" y="72" width="172.79999999999998" height="204.00000000000003" rx="3" fill="url(#st2-wood)" opacity="0.8"/>
+    <rect x="39.16799999999999" y="88.32000000000001" width="152.064" height="171.36" rx="2" fill="#c8bdb0" opacity="0.22"/>
+  
+    
+    <rect x="230.39999999999998" y="288" width="201.6" height="60" rx="3" fill="url(#st2-wood)" opacity="0.75"/>
+    <rect x="242.49599999999998" y="292.8" width="177.408" height="50.4" rx="2" fill="#c8bdb0" opacity="0.22"/>
+  
+    <rect x="249.60000000000002" y="360" width="48" height="48" rx="8" fill="#ecedf2" opacity="0.75"/>
+    <rect x="307.2" y="360" width="48" height="48" rx="8" fill="#ecedf2" opacity="0.75"/>
+    <rect x="364.8" y="360" width="48" height="48" rx="8" fill="#ecedf2" opacity="0.75"/>
+  
+    <rect x="0" y="552" width="480" height="48" fill="#14161d" opacity="0.04"/>
+  
+  </svg>

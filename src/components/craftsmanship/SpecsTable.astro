@@ -1,0 +1,48 @@
+---
+interface Spec {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  specs: Spec[];
+}
+
+const { specs } = Astro.props;
+---
+
+<dl class="specs-table">
+  {
+    specs.map((spec) => (
+      <div class="specs-table__row">
+        <dt class="text-overline">{spec.label}</dt>
+        <dd class="text-body">{spec.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .specs-table {
+    margin-top: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .specs-table__row {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: var(--border-hairline);
+  }
+
+  .specs-table__row:last-child {
+    border-bottom: none;
+  }
+
+  .specs-table dd {
+    margin: 0;
+  }
+</style>

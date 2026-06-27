@@ -1,0 +1,159 @@
+{
+  "home": {
+    "overline": "Pune · Interior design & bespoke woodwork",
+    "headline": "Interiors designed and built on-site.",
+    "subheadline": "Pune-based studio for private homes and commercial spaces — interiors shaped around how you live and work, not a catalogue.",
+    "cta": "Book a consultation",
+    "secondaryCta": "Explore our work",
+    "manifestoHeading": "Philosophy",
+    "manifestoTitle": "Proportion before decoration.",
+    "manifesto": "We do not decorate for effect. We think about how people move, where light falls, and what a space needs to do every day — then we build it that way.",
+    "manifestoCaption": "Every project begins with proportion and material — before a single piece is made.",
+    "manifestoLinkLabel": "How we work",
+    "usp": {
+      "overline": "Why clients choose us",
+      "title": "Design and craft, under one roof.",
+      "body": "Most studios draw the plans and hand the making to someone else. We stay with you throughout — designing your space, building the timber work on-site, and sourcing steel and glass only when it genuinely serves you better.",
+      "pillars": [
+        {
+          "title": "Finished where it lives",
+          "body": "Woodwork built and fitted in your space — not prefabricated elsewhere and brought in at the last moment."
+        },
+        {
+          "title": "Made for you, not a catalogue",
+          "body": "Every piece sized to your room, your materials, and the way you actually use the space."
+        },
+        {
+          "title": "One team throughout",
+          "body": "The people who design your interior are the people who build it — from first conversation to final fit."
+        }
+      ]
+    },
+    "servicesOverline": "What we do",
+    "servicesTitle": "Everything your space needs.",
+    "services": [
+      {
+        "title": "Interior design",
+        "body": "Light, flow, and proportion for homes, workplaces, hospitality, and retail — every surface and built-in conceived as one coherent whole.",
+        "diagram": "plan",
+        "href": "/the-atelier",
+        "linkLabel": "How we work"
+      },
+      {
+        "title": "Custom furniture & woodwork",
+        "body": "Cabinetry, storage, counters, and custom woodwork — crafted on-site in your space. Steel and glass, drawn by us and made to order.",
+        "diagram": "piece",
+        "href": "/bespoke-craftsmanship",
+        "linkLabel": "See our craftsmanship"
+      },
+      {
+        "title": "Spatial planning & architecture",
+        "body": "We rework the bones of a space before choosing a single finish — walls, openings, ceiling height, and light.",
+        "diagram": "section",
+        "href": "/the-atelier",
+        "linkLabel": "Our approach"
+      },
+      {
+        "title": "Materials & honest sourcing",
+        "body": "Timber, stone, metal, and plaster we trust — specified with care and sourced openly, never marked up without reason.",
+        "diagram": "elevation",
+        "href": "/bespoke-craftsmanship",
+        "linkLabel": "Our materials"
+      }
+    ],
+    "build": {
+      "overline": "What we make",
+      "title": "Built in your space.",
+      "intro": "Custom woodwork and furniture, made on-site in the materials you choose. Metalwork, glazing, and stone from makers we specify and stand behind.",
+      "items": [
+        "Kitchens & cabinetry",
+        "Wardrobes & storage",
+        "Reception & service counters",
+        "Dining & occasional tables",
+        "Banquettes & booth seating",
+        "Vanities & consoles",
+        "Doors, panelling & screens",
+        "Shelving & libraries"
+      ],
+      "sourcedNote": "Steel, glass, stone, and selected ready-made pieces — chosen for the project, sourced transparently."
+    },
+    "featured": {
+      "overline": "Featured project",
+      "linkLabel": "Read the story"
+    },
+    "gallery": {
+      "overline": "The work",
+      "title": "Spaces worth inhabiting",
+      "intro": "Homes and commercial interiors across Pune and the region. Photography from completed work arriving next month.",
+      "linkLabel": "See curated spaces"
+    },
+    "trust": {
+      "items": [
+        "Crafted on-site, not outsourced",
+        "Sized to your space",
+        "Plain dealing on materials",
+        "One team from start to finish"
+      ]
+    },
+    "pullQuote": {
+      "quote": "The woodwork feels like it was always part of the building.",
+      "attribution": "Client"
+    },
+    "closingCta": {
+      "secondaryLabel": "See our work"
+    },
+    "processOverline": "How we work"
+  },
+  "theAtelier": {
+    "overline": "The Atelier",
+    "headline": "Spaces considered slowly.",
+    "intro": "The Aavro is a studio — not a showroom, not a catalogue. We take on a limited number of projects each year for private homes and commercial spaces across Pune and the region.",
+    "body": "Every project begins with listening — how people move through the space, what the day demands, what needs to be stored, hidden, or on display. From there we shape the layout, choose materials, and build custom woodwork on-site.",
+    "spreadCaption": "Craft and woodwork, built in the space.",
+    "processTitle": "How we work",
+    "cta": {
+      "primary": "Book a consultation",
+      "secondary": "See our work"
+    }
+  },
+  "curatedSpaces": {
+    "index": {
+      "overline": "Curated Spaces",
+      "headline": "Spaces we have shaped — not styled.",
+      "intro": "A selective record of completed work — residences today, commercial projects as they are published. Many remain private by client request.",
+      "disclaimer": "Identifying details altered or withheld at client request.",
+      "cta": {
+        "primary": "Book a consultation",
+        "secondary": "See our craftsmanship"
+      }
+    }
+  },
+  "bespokeCraftsmanship": {
+    "index": {
+      "overline": "Bespoke Craftsmanship",
+      "headline": "Furniture and woodwork, made once.",
+      "intro": "Custom pieces built on-site for a specific room and way of living or working. Steel and glass drawn by us and made to order. No catalogue — only what the space needs.",
+      "cta": {
+        "primary": "Book a consultation",
+        "secondary": "See our work"
+      }
+    }
+  },
+  "theJournal": {
+    "overline": "The Journal",
+    "headline": "Writing on proportion and place.",
+    "intro": "Essays on light, material, and how spaces are lived in — for homes and commercial interiors alike.",
+    "metaDescription": "Essays on interior design, materiality, and living well in considered spaces.",
+    "cta": {
+      "primary": "Book a consultation",
+      "secondary": "How we work"
+    }
+  },
+  "privateEnquiry": {
+    "overline": "By appointment",
+    "headline": "Start with a conversation.",
+    "intro": "We take on a limited number of projects each year — private homes and commercial spaces across Pune and the region. Tell us about yours; we respond within two business days.",
+    "metaDescription": "Book a consultation with The Aavro for interior design and bespoke woodwork in Pune.",
+    "formSubmit": "Send enquiry"
+  }
+}

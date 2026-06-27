@@ -1,0 +1,58 @@
+---
+import type { DiagramKind } from '../../utils/visual/diagram-svg';
+import type { StoryScene } from '../../utils/visual/story-svg';
+import DiagramArt from '../visual/DiagramArt.astro';
+import StoryArt from '../visual/StoryArt.astro';
+
+interface Props {
+  alt: string;
+  caption?: string;
+  diagram?: DiagramKind;
+  scene?: StoryScene;
+  variant?: 'full-bleed' | 'inset-left' | 'inset-right';
+  class?: string;
+}
+
+const { alt, caption, diagram = 'section', scene, variant = 'inset-right', class: className = '' } = Astro.props;
+---
+
+<figure class={`image-spread image-spread--${variant} ${className}`}>
+  {
+    scene ? (
+      <StoryArt scene={scene} alt={alt} aspect="landscape" />
+    ) : (
+      <DiagramArt kind={diagram} alt={alt} />
+    )
+  }
+  {caption && <figcaption class="text-caption image-spread__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .image-spread {
+    margin-block: var(--space-6);
+  }
+
+  .image-spread--full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+
+  .image-spread--inset-left,
+  .image-spread--inset-right {
+    max-width: min(90%, 720px);
+  }
+
+  .image-spread--inset-left {
+    margin-right: auto;
+  }
+
+  .image-spread--inset-right {
+    margin-left: auto;
+  }
+
+  .image-spread__caption {
+    margin-top: var(--space-3);
+    max-width: 32ch;
+  }
+</style>

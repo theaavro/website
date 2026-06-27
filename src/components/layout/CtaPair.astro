@@ -1,0 +1,27 @@
+---
+import Link from './Link.astro';
+
+interface CtaLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  primary: CtaLink;
+  secondary?: CtaLink;
+  inverse?: boolean;
+}
+
+const { primary, secondary, inverse = false } = Astro.props;
+---
+
+<div class="cta-pair">
+  <Link href={primary.href} variant="button" inverse={inverse}>{primary.label}</Link>
+  {
+    secondary && (
+      <Link href={secondary.href} class={inverse ? 'link-luxury--on-dark' : ''}>
+        {secondary.label}
+      </Link>
+    )
+  }
+</div>

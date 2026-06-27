@@ -1,0 +1,44 @@
+---
+interface Props {
+  quote: string;
+  attribution: string;
+  compact?: boolean;
+}
+
+const { quote, attribution, compact = false } = Astro.props;
+---
+
+<blockquote class:list={['pull-quote-section', 'theme-dark', compact && 'pull-quote-section--compact']}>
+  <div class="container">
+    <hr class="divider-rule" />
+    <p class="pull-quote measure">{quote}</p>
+    <footer class="pull-quote-section__attribution text-overline">— {attribution}</footer>
+    {
+      Astro.slots.has('default') && (
+        <div class="pull-quote-section__cta reveal">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</blockquote>
+
+<style>
+  .pull-quote-section {
+    padding-block: max(24vh, var(--space-7));
+  }
+
+  .pull-quote-section--compact {
+    padding-block: clamp(3rem, 12vh, 6rem);
+  }
+
+  .pull-quote-section__attribution {
+    margin-top: var(--space-4);
+  }
+
+  .pull-quote-section__cta {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: var(--border-hairline);
+  }
+</style>

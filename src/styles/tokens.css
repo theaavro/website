@@ -1,0 +1,104 @@
+/* Design tokens — The Aavro */
+:root {
+  /* Ink — crisp cool near-black for maximum legibility on the bright canvas */
+  --color-void: #14161d;
+  /* Light surfaces — bright porcelain, a whisper cool rather than beige */
+  --color-alabaster: #f6f7f4;
+  --color-parchment: #ecedf2;
+  --color-ivory: #fdfdfc;
+
+  /* Dark surfaces — deep indigo / midnight blue replaces near-black */
+  --color-forest: #181d40;
+  --color-forest-deep: #11142e;
+
+  /* Accent system — vibrant cobalt primary, bright azure for dark surfaces */
+  --color-champagne: #8ea3ff;
+  --color-bronze: #2740e6;
+  --color-bronze-deep: #1c2fc2;
+  --color-stone: #6c7280;
+
+  /* Coral pop — energetic counterpoint to the cobalt, used sparingly */
+  --color-clay: #ff5d3b;
+
+  --color-error: #e0483d;
+  --color-success: #1f9d6b;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-ui: 'DM Sans', system-ui, sans-serif;
+
+  --surface-base: var(--color-alabaster);
+  --surface-elevated: var(--color-ivory);
+  --surface-inset: var(--color-parchment);
+  --border-hairline: 1px solid color-mix(in srgb, var(--color-champagne) 60%, transparent);
+  --border-accent: 1px solid var(--color-champagne);
+
+  --shadow-ambient: 0 1px 2px color-mix(in srgb, var(--color-void) 4%, transparent);
+  --shadow-lifted: 0 8px 32px color-mix(in srgb, var(--color-void) 6%, transparent);
+
+  --image-radius: 0;
+  --image-warmth: saturate(1.04) contrast(1.02);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 10rem;
+
+  --text-display-xl: clamp(3rem, 7vw, 6rem);
+  --text-display-lg: clamp(2.25rem, 5vw, 4rem);
+  --text-display-md: clamp(1.75rem, 3.5vw, 2.75rem);
+  --text-body-lg: clamp(1.125rem, 1.5vw, 1.25rem);
+  --text-body: 1.125rem;
+  --text-caption: 0.8125rem;
+  --text-overline: 0.6875rem;
+
+  --leading-tight: 1.15;
+  --leading-body: 1.75;
+  --leading-relaxed: 1.85;
+
+  --tracking-display: -0.02em;
+  --tracking-overline: 0.14em;
+
+  --text-primary: var(--color-void);
+  --text-secondary: var(--color-stone);
+  --text-accent: var(--color-bronze);
+  --text-inverse: var(--color-alabaster);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+  --duration-fast: 300ms;
+  --duration-base: 700ms;
+  --duration-slow: 1200ms;
+  --stagger-step: 80ms;
+
+  --content-max: 1440px;
+  --measure: 42ch;
+  --header-height: 4.5rem;
+
+  --color-bg: var(--color-alabaster);
+  --color-text: var(--color-void);
+  --color-accent: var(--color-bronze);
+}
+
+.theme-dark {
+  --color-bg: var(--color-forest);
+  --color-text: var(--color-alabaster);
+  --color-accent: var(--color-champagne);
+  --text-primary: var(--color-alabaster);
+  --text-secondary: color-mix(in srgb, var(--color-alabaster) 65%, transparent);
+  --text-accent: var(--color-champagne);
+  background-color: var(--color-bg);
+  color: var(--text-primary);
+}
+
+.theme-light {
+  --color-bg: var(--color-alabaster);
+  --color-text: var(--color-void);
+  --color-accent: var(--color-bronze);
+  background-color: var(--color-bg);
+  color: var(--text-primary);
+}

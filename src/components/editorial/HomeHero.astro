@@ -1,0 +1,49 @@
+---
+import StoryArt from '../visual/StoryArt.astro';
+import Link from '../layout/Link.astro';
+
+interface Props {
+  overline?: string;
+  headline: string;
+  subheadline?: string;
+  ctaHref: string;
+  ctaLabel: string;
+  secondaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+}
+
+const {
+  overline,
+  headline,
+  subheadline,
+  ctaHref,
+  ctaLabel,
+  secondaryCtaHref,
+  secondaryCtaLabel,
+} = Astro.props;
+---
+
+<section class="home-hero theme-light" aria-labelledby="hero-headline">
+  <div class="container home-hero__grid">
+    <div class="home-hero__content">
+      {overline && <p class="text-overline home-hero__overline">{overline}</p>}
+      <h1 id="hero-headline" class="headline-editorial home-hero__headline">
+        {headline}
+      </h1>
+      {subheadline && <p class="text-body-lg measure home-hero__subhead">{subheadline}</p>}
+      <div class="home-hero__cta">
+        <Link href={ctaHref} variant="button">{ctaLabel}</Link>
+        {
+          secondaryCtaHref && secondaryCtaLabel && (
+            <Link href={secondaryCtaHref} class="home-hero__cta-secondary">
+              {secondaryCtaLabel} →
+            </Link>
+          )
+        }
+      </div>
+    </div>
+    <div class="home-hero__media">
+      <StoryArt scene="hero" alt="Atmospheric interior vignette — bespoke woodwork and natural light" aspect="portrait" />
+    </div>
+  </div>
+</section>

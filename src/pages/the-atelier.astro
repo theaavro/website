@@ -1,0 +1,75 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ImageSpread from '../components/editorial/ImageSpread.astro';
+import ProcessTimeline from '../components/editorial/ProcessTimeline.astro';
+import CtaPair from '../components/layout/CtaPair.astro';
+import { ATELIER_PROCESS } from '../data/home-gallery';
+import { placeholderCopy } from '../data/placeholder-copy';
+import { buildPageMetadata, SITE_URL, STUDIO_NAME } from '../utils/routes/metadata';
+
+const copy = placeholderCopy.theAtelier;
+
+const meta = buildPageMetadata(
+  {
+    title: `The Atelier — ${STUDIO_NAME}`,
+    description: copy.intro,
+  },
+  '/the-atelier'
+);
+
+const schema = {
+  pageUrl: `${SITE_URL}/the-atelier`,
+  pageName: meta.title,
+  pageDescription: meta.description,
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'The Atelier', url: `${SITE_URL}/the-atelier` },
+  ],
+};
+---
+
+<PageLayout meta={meta} schema={schema} transparentHeader={false}>
+  <section class="section theme-light">
+    <div class="container">
+      <p class="text-overline">{copy.overline}</p>
+      <h1 class="text-display-lg headline-editorial measure">{copy.headline}</h1>
+      <p class="text-body-lg measure reveal" style="margin-top: var(--space-5);">
+        {copy.intro}
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <ImageSpread
+      alt="On-site craft — custom woodwork in the finished space"
+      caption={copy.spreadCaption}
+      scene="build"
+      variant="full-bleed"
+    />
+  </div>
+
+  <section class="section theme-dark">
+    <div class="container reveal">
+      <p class="text-body measure">{copy.body}</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <ImageSpread
+      alt="Material and proportion study before build"
+      scene="design"
+      variant="inset-left"
+    />
+  </div>
+
+  <ProcessTimeline steps={ATELIER_PROCESS} title={copy.processTitle} />
+
+  <section class="section theme-light section--compact">
+    <div class="container reveal">
+      <CtaPair
+        primary={{ href: '/private-enquiry', label: `${copy.cta.primary} →` }}
+        secondary={{ href: '/curated-spaces', label: `${copy.cta.secondary} →` }}
+      />
+    </div>
+  </section>
+</PageLayout>

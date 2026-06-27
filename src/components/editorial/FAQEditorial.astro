@@ -1,0 +1,27 @@
+---
+interface Props {
+  items: { question: string; answer: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="section theme-light" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading" class="text-display-md" style="margin-bottom: var(--space-6);">
+          Enquiries we are often asked
+        </h2>
+        <dl class="faq-editorial">
+          {items.map((item) => (
+            <div>
+              <dt>{item.question}</dt>
+              <dd>{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}

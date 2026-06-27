@@ -1,0 +1,31 @@
+---
+interface Props {
+  materials: string[];
+}
+
+const { materials } = Astro.props;
+---
+
+<div class="materials-list">
+  <p class="text-overline">Materials</p>
+  <ul class="materials-list__items">
+    {materials.map((material) => (
+      <li class="text-body">{material}</li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .materials-list__items {
+    list-style: none;
+    margin-top: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .materials-list__items li::before {
+    content: '— ';
+    color: var(--color-champagne);
+  }
+</style>

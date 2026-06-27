@@ -1,0 +1,27 @@
+---
+import PageLayout from './PageLayout.astro';
+import type { PageMetadata } from '../utils/routes/metadata';
+import type { SchemaGraphOptions } from '../utils/schema';
+
+interface Props {
+  meta: PageMetadata;
+  schema?: SchemaGraphOptions;
+}
+
+const { meta, schema } = Astro.props;
+---
+
+<PageLayout meta={meta} schema={schema} transparentHeader={false}>
+  <article class="journal-article">
+    <slot />
+  </article>
+</PageLayout>
+
+<style>
+  .journal-article {
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding-block: clamp(5rem, 14vw, 8rem);
+    padding-inline: var(--space-4);
+  }
+</style>

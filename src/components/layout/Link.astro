@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  class?: string;
+  inverse?: boolean;
+  variant?: 'text' | 'button';
+}
+
+const { href, class: className = '', inverse = false, variant = 'text' } = Astro.props;
+const classes = [
+  'link-luxury',
+  inverse ? 'link-luxury--inverse' : '',
+  variant === 'button' ? 'link-luxury--button' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<a href={href} class={classes}><slot /></a>

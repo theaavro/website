@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { buildPageMetadata, SITE_URL } from '../../utils/routes/metadata';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('the-journal');
+  return posts.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const pageUrl = `${SITE_URL}/the-journal/${entry.slug}`;
+const wordCount = entry.body?.split(/\s+/).length ?? 0;
+const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+
+const meta = buildPageMetadata(
+  {
+    title: entry.data.seo.title,
+    description: entry.data.seo.description,
+    ogType: 'article',
+  },
+  `/the-journal/${entry.slug}`
+);
+
+const schema = {
+  pageUrl,
+  pageName: entry.data.seo.title,
+  pageDescription: entry.data.seo.description,
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'The Journal', url: `${SITE_URL}/the-journal` },
+    { name: entry.data.title, url: pageUrl },
+  ],
+};
+---
+
+<ArticleLayout meta={meta} schema={schema}>
+  <p class="text-overline">
+    <time datetime={entry.data.publishDate.toISOString()}>
+      {entry.data.publishDate.toLocaleDateString('en-IN', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })}
+    </time>
+    · {readingTime} min read
+  </p>
+  <h1 class="text-display-lg headline-editorial" style="margin-top: var(--space-3);">
+    {entry.data.title}
+  </h1>
+  <div class="text-body" style="margin-top: var(--space-6);">
+    <Content />
+  </div>
+</ArticleLayout>
