@@ -30,6 +30,13 @@ const year = new Date().getFullYear();
         <p class="site-footer__label">Atelier</p>
         <address style="font-style: normal; line-height: 1.75;">
           <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+          {
+            social.instagram && (
+              <>
+                <a href={social.instagram} rel="noopener noreferrer">Instagram</a><br />
+              </>
+            )
+          }
           {contact.phone}<br />
           {contact.address}
         </address>
@@ -37,17 +44,6 @@ const year = new Date().getFullYear();
     </div>
     <p class="site-footer__copy">
       © {year} {studioName}. By appointment.
-      {
-        social.instagram && (
-          <>
-            {' '}
-            ·{' '}
-            <a href={social.instagram} rel="noopener noreferrer">
-              Instagram
-            </a>
-          </>
-        )
-      }
     </p>
   </div>
 </footer>
