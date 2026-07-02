@@ -4,8 +4,8 @@ import { SITE_URL } from '../routes/metadata';
 const STUDIO = {
   name: 'The Aavro',
   legalName: 'The Aavro Studio Pvt. Ltd.',
-  telephone: '+91-20-XXXX-XXXX',
-  email: 'enquiries@theaavro.com',
+  telephone: '+91 9209298577',
+  email: 'theaavro@gmail.com',
   addressCountry: 'IN',
 } as const;
 
