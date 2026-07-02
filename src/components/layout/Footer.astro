@@ -37,6 +37,13 @@ const year = new Date().getFullYear();
               </>
             )
           }
+          {
+            social.whatsapp && (
+              <>
+                <a href={social.whatsapp} rel="noopener noreferrer">WhatsApp</a><br />
+              </>
+            )
+          }
           {contact.phone}<br />
           {contact.address}
         </address>
