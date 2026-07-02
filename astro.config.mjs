@@ -9,8 +9,21 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'never',
+  server: {
+    port: 3000,
+  },
   build: { format: 'directory' },
   integrations: [sitemap()],
+  vite: {
+    server: {
+      port: 3000,
+      strictPort: true,
+    },
+    preview: {
+      port: 3000,
+      strictPort: true,
+    },
+  },
   image: {
     service: { entrypoint: 'astro/assets/services/sharp' },
   },
