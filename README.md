@@ -2,6 +2,8 @@
 
 Luxury interior architecture and bespoke craftsmanship — Pune.
 
+**Content & copy guides:** [docs/README.md](./docs/README.md)
+
 ## Development
 
 ```bash

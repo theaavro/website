@@ -90,7 +90,7 @@ Featured home project slug: `settings.json` → `home.featuredCuratedSpace`.
 - **Home gallery** — `src/data/home-gallery.ts`. Use `image: '/images/gallery/…'` for static assets; real photos replace placeholders without code changes.
 - **Home process strip** — same file (`ATELIER_PROCESS`, `PROCESS_NOTE`).
 
-See `CONTENT.md` for frontmatter templates and content workflows.
+See `docs/README.md` for content how-to guides (frontmatter templates, copy files, workflows).
 
 ## Visuals
 
