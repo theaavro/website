@@ -91,7 +91,7 @@ const { submitLabel = 'Submit private enquiry' } = Astro.props;
     }
 
     try {
-      const response = await fetch(form.action, {
+      const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encodeForm(new FormData(form)),
