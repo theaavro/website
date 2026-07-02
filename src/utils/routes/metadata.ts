@@ -15,7 +15,7 @@ export interface PageMetadata {
   geographic?: GeographicMeta;
 }
 
-export const SITE_URL = 'https://www.theaavro.com';
+export const SITE_URL = 'https://theaavro.in';
 export const STUDIO_NAME = 'The Aavro';
 
 export function buildCanonicalUrl(path: string): string {

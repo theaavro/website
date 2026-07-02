@@ -22,11 +22,9 @@ npm run preview
 
 Static output is written to `dist/`.
 
-## GitHub Pages (preview)
+## Production URL
 
-Pushes to `main` build and deploy to GitHub Pages at **https://theaavro.github.io/website/**.
-
-One-time repo setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The live site URL is **https://theaavro.in/**.
 
 Regenerate gallery placeholders after scene changes:
 

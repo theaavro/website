@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-/** Override in CI for GitHub Pages project sites (theaavro.github.io/website). */
-const site = process.env.ASTRO_SITE ?? 'https://www.theaavro.com';
+/** Override the site URL via ASTRO_SITE when needed. */
+const site = process.env.ASTRO_SITE ?? 'https://theaavro.in';
 const base = process.env.ASTRO_BASE ?? '/';
 
 export default defineConfig({
