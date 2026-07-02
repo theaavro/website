@@ -4,4 +4,4 @@ Allow: /curated-spaces/
 Allow: /bespoke-craftsmanship/
 Allow: /private-residences/
 
-Sitemap: https://www.theaavro.com/sitemap.xml
+Sitemap: https://theaavro.in/sitemap-index.xml

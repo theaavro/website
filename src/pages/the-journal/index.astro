@@ -13,8 +13,9 @@ const sorted = posts.sort(
 
 const meta = buildPageMetadata(
   {
-    title: `The Journal — ${STUDIO_NAME}`,
-    description: copy.metaDescription,
+    title: `Interior Design Journal in Pune | ${STUDIO_NAME}`,
+    description:
+      'Articles from The Aavro on interior design in Pune, material choices, proportion, planning, and custom woodwork.',
   },
   '/the-journal'
 );
@@ -23,6 +24,9 @@ const schema = {
   pageUrl: `${SITE_URL}/the-journal`,
   pageName: meta.title,
   pageDescription: meta.description,
+  serviceName: 'Interior Design Advice in Pune',
+  serviceDescription:
+    'Editorial guidance on interior design, materials, planning, and custom woodwork for Pune homes and commercial spaces.',
   breadcrumbs: [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'The Journal', url: `${SITE_URL}/the-journal` },

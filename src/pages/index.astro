@@ -22,16 +22,21 @@ const pullQuote = featured?.data.testimonial ?? home.pullQuote;
 
 const meta = buildPageMetadata(
   {
-    title: `${home.headline} — The Aavro`,
-    description: home.subheadline,
+    title: 'Interior Designers in Pune for Bespoke Homes & Commercial Spaces | The Aavro',
+    description:
+      'The Aavro is a Pune interior design studio for private homes and commercial spaces, with custom woodwork built on-site and materials sourced transparently.',
     ogImage: `${SITE_URL}/og/home.svg`,
   },
   '/'
 );
 const schema = {
   pageUrl: `${SITE_URL}/`,
-  pageName: 'The Aavro — Interior Architecture & Bespoke Craftsmanship',
-  pageDescription: home.subheadline,
+  pageName: 'Interior Designers in Pune for Bespoke Homes & Commercial Spaces | The Aavro',
+  pageDescription:
+    'The Aavro is a Pune interior design studio for private homes and commercial spaces, with custom woodwork built on-site and materials sourced transparently.',
+  serviceName: 'Interior Design in Pune',
+  serviceDescription:
+    'Interior design in Pune for private homes, workplaces, hospitality, retail, and custom woodwork built on-site.',
   breadcrumbs: [{ name: 'Home', url: `${SITE_URL}/` }],
 };
 ---

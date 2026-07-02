@@ -11,13 +11,9 @@ Fix any content validation errors before opening a PR or pushing to `main`.
 
 ## What CI does
 
-On every push and pull request, GitHub Actions runs `npm run test` (see `.github/workflows/deploy.yml`).
+Run `npm run test` in CI before shipping changes.
 
-On push to **`main`**, CI also deploys to **GitHub Pages** at:
-
-[https://theaavro.github.io/website/](https://theaavro.github.io/website/)
-
-Production domain **`https://www.theaavro.com`** uses the same source with `base: '/'` (no `/website` prefix). Do not hardcode `/website` in content — Astro `base` handles preview paths.
+Production domain is **`https://theaavro.in`**.
 
 ## Local production preview
 

@@ -8,7 +8,8 @@
     "address": "Rohan Ananata, 206, Opposite to JSPM Institute, Pune, Maharashtra 411033"
   },
   "social": {
-    "instagram": "https://instagram.com/theaavro",
+    "instagram": "https://www.instagram.com/theaavro?igsh=cm9ldnJ2eGp3azUy",
+    "whatsapp": "https://wa.me/message/MMBBHVUTVRWDB1",
     "linkedin": "https://linkedin.com/company/the-aavro"
   },
   "home": {
@@ -18,6 +19,7 @@
     { "label": "The Atelier", "href": "/the-atelier" },
     { "label": "Curated Spaces", "href": "/curated-spaces" },
     { "label": "Bespoke Craftsmanship", "href": "/bespoke-craftsmanship" },
+    { "label": "Private Residences", "href": "/private-residences" },
     { "label": "The Journal", "href": "/the-journal" },
     { "label": "Private Enquiry", "href": "/private-enquiry" }
   ]

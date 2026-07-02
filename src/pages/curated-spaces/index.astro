@@ -11,8 +11,9 @@ const spaces = await getCollection('curated-spaces');
 
 const meta = buildPageMetadata(
   {
-    title: `Curated Spaces — ${STUDIO_NAME}`,
-    description: copy.intro,
+    title: `Interior Design Projects in Pune | ${STUDIO_NAME}`,
+    description:
+      'Browse selected interior design projects in Pune, from private residences to considered commercial spaces shaped by The Aavro.',
   },
   '/curated-spaces'
 );
@@ -22,6 +23,9 @@ const schema = {
   pageName: meta.title,
   pageDescription: meta.description,
   pageType: 'CollectionPage' as const,
+  serviceName: 'Interior Design Projects in Pune',
+  serviceDescription:
+    'A portfolio of Pune interior design projects, including private residences and custom-crafted spaces by The Aavro.',
   breadcrumbs: [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Curated Spaces', url: `${SITE_URL}/curated-spaces` },

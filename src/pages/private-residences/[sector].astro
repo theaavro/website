@@ -1,0 +1,139 @@
+---
+import LocalLandingLayout from '../../layouts/LocalLandingLayout.astro';
+import LocalLandingHero from '../../components/local-landing/LocalLandingHero.astro';
+import FAQEditorial from '../../components/editorial/FAQEditorial.astro';
+import CtaPair from '../../components/layout/CtaPair.astro';
+import Link from '../../components/layout/Link.astro';
+import { getCollection } from 'astro:content';
+import { buildPageMetadata, SITE_URL } from '../../utils/routes/metadata';
+import { PUNE_SECTORS, type PuneSector } from '../../data/pune-sectors';
+
+export async function getStaticPaths() {
+  return PUNE_SECTORS.map((sector) => ({
+    params: { sector: sector.slug },
+    props: { sector },
+  }));
+}
+
+const { sector } = Astro.props as { sector: PuneSector };
+const curatedSpaces = await getCollection('curated-spaces');
+const relatedSpaces = curatedSpaces.slice(0, 2);
+
+const meta = buildPageMetadata(
+  {
+    title: sector.metaTitle,
+    description: sector.metaDescription,
+    geographic: {
+      placename: `${sector.name}, Pune`,
+      position: sector.position,
+      region: 'IN-MH',
+    },
+  },
+  `/private-residences/${sector.slug}`
+);
+
+const schema = {
+  pageUrl: `${SITE_URL}/private-residences/${sector.slug}`,
+  pageName: meta.title,
+  pageDescription: meta.description,
+  pageType: 'FAQPage' as const,
+  serviceName: `Interior Designer in ${sector.name}, Pune`,
+  serviceDescription: sector.metaDescription,
+  faq: sector.faq,
+  knowsAbout: ['Interior Design', 'Custom Woodwork', 'Spatial Planning', sector.name],
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Private Residences', url: `${SITE_URL}/private-residences` },
+    { name: sector.name, url: `${SITE_URL}/private-residences/${sector.slug}` },
+  ],
+};
+---
+
+<LocalLandingLayout meta={meta} schema={schema}>
+  <LocalLandingHero
+    overline={sector.overline}
+    headline={sector.headline}
+    intro={sector.intro}
+    imageAlt={`Interior design in ${sector.name}, Pune`}
+  >
+    <p class="text-body measure" style="margin-top: var(--space-4);">
+      We work by appointment and take on a limited number of Pune projects each year so the same
+      team can stay with the design, detailing, and built work from start to finish.
+    </p>
+  </LocalLandingHero>
+
+  <section class="section theme-light section--compact" aria-labelledby="local-approach-heading">
+    <div class="container measure text-body reveal">
+      <h2 id="local-approach-heading" class="text-display-md">How we approach homes in {sector.name}</h2>
+      {sector.body.map((paragraph) => <p style="margin-top: var(--space-4);">{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="section theme-light section--compact" aria-labelledby="related-projects-heading">
+    <div class="container">
+      <h2 id="related-projects-heading" class="text-display-md">Related work and craftsmanship</h2>
+      <div class="local-related-grid" style="margin-top: var(--space-6);">
+        {
+          relatedSpaces.map((space) => (
+            <article class="local-related-card reveal">
+              <p class="text-overline">{space.data.location}</p>
+              <h3 class="local-related-card__title">{space.data.title}</h3>
+              <p class="text-body">{space.data.description}</p>
+              <p class="local-related-card__link">
+                <Link href={`/curated-spaces/${space.slug}`}>Read the project story →</Link>
+              </p>
+            </article>
+          ))
+        }
+        <article class="local-related-card reveal">
+          <p class="text-overline">Bespoke craftsmanship</p>
+          <h3 class="local-related-card__title">Custom furniture and built-in woodwork</h3>
+          <p class="text-body">
+            Explore cabinetry, wardrobes, counters, and furniture designed to belong to the room
+            rather than be added after it.
+          </p>
+          <p class="local-related-card__link">
+            <Link href="/bespoke-craftsmanship">See craftsmanship →</Link>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <FAQEditorial items={sector.faq} />
+
+  <section class="section theme-dark section--compact">
+    <div class="container reveal">
+      <CtaPair
+        inverse
+        primary={{ href: '/private-enquiry', label: 'Book a consultation →' }}
+        secondary={{ href: '/private-residences', label: 'See Pune residences →' }}
+      />
+    </div>
+  </section>
+</LocalLandingLayout>
+
+<style>
+  .local-related-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  .local-related-card {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    padding: var(--space-5);
+    background: color-mix(in srgb, var(--color-alabaster) 92%, white);
+  }
+
+  .local-related-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-display-sm);
+    font-weight: 300;
+    margin-top: var(--space-2);
+  }
+
+  .local-related-card__link {
+    margin-top: var(--space-4);
+  }
+</style>

@@ -3,9 +3,13 @@ import { SITE_URL } from '../routes/metadata';
 
 const STUDIO = {
   name: 'The Aavro',
-  legalName: 'The Aavro Studio Pvt. Ltd.',
+  legalName: 'The Aavro',
   telephone: '+91 9209298577',
   email: 'theaavro@gmail.com',
+  streetAddress: 'Rohan Ananata, 206, Opposite to JSPM Institute',
+  addressLocality: 'Pune',
+  addressRegion: 'Maharashtra',
+  postalCode: '411033',
   addressCountry: 'IN',
 } as const;
 
@@ -19,6 +23,8 @@ export interface SchemaGraphOptions {
   breadcrumbs?: { name: string; url: string }[];
   knowsAbout?: string[];
   faq?: { question: string; answer: string }[];
+  serviceName?: string;
+  serviceDescription?: string;
   product?: {
     name: string;
     description: string;
@@ -78,26 +84,41 @@ function localBusinessNode(extraKnowsAbout: string[] = []): JsonLd {
     knowsAbout,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: STUDIO.streetAddress,
+      addressLocality: STUDIO.addressLocality,
+      addressRegion: STUDIO.addressRegion,
+      postalCode: STUDIO.postalCode,
       addressCountry: STUDIO.addressCountry,
     },
-    areaServed: { '@type': 'Country', name: 'IN' },
+    areaServed: [
+      {
+        '@type': 'City',
+        name: 'Pune',
+        containedInPlace: { '@type': 'State', name: 'Maharashtra' },
+      },
+      { '@type': 'Place', name: 'Koregaon Park, Pune' },
+      { '@type': 'Place', name: 'Kalyani Nagar, Pune' },
+      { '@type': 'Place', name: 'Baner, Pune' },
+      { '@type': 'Place', name: 'Kharadi, Pune' },
+      { '@type': 'Place', name: 'Boat Club Road, Pune' },
+    ],
     parentOrganization: { '@id': `${SITE_URL}/#organization` },
   };
 }
 
-function interiorDesignServiceNode(): JsonLd {
+function serviceNode(id: string, name: string, description: string, serviceType: string): JsonLd {
   return {
     '@type': 'Service',
-    '@id': `${SITE_URL}/#service-interior-architecture`,
-    name: 'Bespoke Interior Architecture',
-    description:
-      'End-to-end interior architecture for private residences — spatial planning, custom millwork, material specification, and integrated design.',
+    '@id': `${SITE_URL}/#${id}`,
+    name,
+    description,
     provider: { '@id': `${SITE_URL}/#local-business` },
     areaServed: {
-      '@type': 'Place',
-      name: 'Private residences',
+      '@type': 'City',
+      name: 'Pune',
+      containedInPlace: { '@type': 'State', name: 'Maharashtra' },
     },
-    serviceType: 'Interior Architecture',
+    serviceType,
     category: 'InteriorDesign',
   };
 }
@@ -111,6 +132,7 @@ function webPageNode(opts: SchemaGraphOptions): JsonLd {
     description: opts.pageDescription,
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#local-business` },
+    mainEntity: { '@id': `${SITE_URL}/#${slugify(opts.serviceName ?? 'bespoke-interior-design-pune')}` },
     breadcrumb: { '@id': `${opts.pageUrl}#breadcrumb` },
   };
 }
@@ -187,6 +209,7 @@ export function buildSchemaGraph(opts: SchemaGraphOptions): {
   '@context': string;
   '@graph': JsonLd[];
 } {
+  const pageServiceId = slugify(opts.serviceName ?? 'bespoke-interior-design-pune');
   const graph: JsonLd[] = [
     {
       '@type': 'WebSite',
@@ -197,7 +220,30 @@ export function buildSchemaGraph(opts: SchemaGraphOptions): {
     },
     orgNode(),
     localBusinessNode(opts.knowsAbout ?? []),
-    interiorDesignServiceNode(),
+    serviceNode(
+      'service-interior-design-pune',
+      'Interior Design in Pune',
+      'Interior design for private homes and commercial spaces in Pune, including spatial planning, materials, and built-in detailing.',
+      'Interior Design'
+    ),
+    serviceNode(
+      'service-custom-woodwork-pune',
+      'Custom Woodwork in Pune',
+      'Custom woodwork, cabinetry, wardrobes, counters, and bespoke furniture designed and built for Pune homes and commercial spaces.',
+      'Custom Woodwork'
+    ),
+    serviceNode(
+      'service-commercial-interiors-pune',
+      'Commercial Interior Design in Pune',
+      'Interior design for Pune workplaces, hospitality venues, clinics, retail spaces, and customer-facing environments.',
+      'Commercial Interior Design'
+    ),
+    serviceNode(
+      pageServiceId,
+      opts.serviceName ?? 'Bespoke Interior Design in Pune',
+      opts.serviceDescription ?? opts.pageDescription,
+      opts.serviceName ?? 'Interior Design'
+    ),
     webPageNode(opts),
   ];
 

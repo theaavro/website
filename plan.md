@@ -10,7 +10,7 @@
 
 **Audience & Geography:** UHNWIs, luxury real estate investors, NRIs commissioning Pune residences — Koregaon Park, Kalyani Nagar, Boat Club Road, Baner, Kharadi premium towers and villa enclaves.
 
-**Brand:** **The Aavro** — use in all titles, schema, and UI wordmark. Domain placeholder: `theaavro.com` (update if final domain differs).
+**Brand:** **The Aavro** — use in all titles, schema, and UI wordmark. Production domain: `theaavro.in`.
 
 ---
 
@@ -365,7 +365,7 @@ Local landing pages (`/private-residences/...`) risk looking SEO-generated. Mand
 │           ├── generate-local-paths.ts
 │           └── metadata.ts
 ├── admin/config.yml
-└── .github/workflows/deploy.yml
+└── netlify.toml
 ```
 
 > Full dual-stack folder trees (Astro + Next.js 14+) with `metadata` files are in [§6](#6-production-dynamic-route-structure).
@@ -739,7 +739,7 @@ export interface PageMetadata {
 ```js
 // astro.config.mjs
 export default defineConfig({
-  site: 'https://www.theaavro.com',
+  site: 'https://theaavro.in',
   trailingSlash: 'never',
   build: { format: 'directory' },
 });
@@ -753,7 +753,7 @@ Allow: /curated-spaces/
 Allow: /bespoke-craftsmanship/
 Allow: /private-residences/
 
-Sitemap: https://www.theaavro.com/sitemap.xml
+Sitemap: https://theaavro.in/sitemap-index.xml
 ```
 
 ### 3.9 SEO Content Guidelines (Pune UHNWI)
@@ -837,12 +837,12 @@ import { KNOWS_ABOUT } from '../../data/knows-about-taxonomy';
 import type { PuneSectorSlug } from '../../data/pune-sectors';
 import { PUNE_SECTORS } from '../../data/pune-sectors';
 
-const SITE_URL = 'https://www.theaavro.com';
+const SITE_URL = 'https://theaavro.in';
 const STUDIO = {
   name: 'The Aavro',
   legalName: 'The Aavro Studio Pvt. Ltd.',
   telephone: '+91-20-XXXX-XXXX',
-  email: 'enquiries@theaavro.com',
+  email: 'theaavro@gmail.com',
   streetAddress: 'North Main Road, Koregaon Park',
   locality: 'Pune',
   region: 'Maharashtra',
@@ -1104,7 +1104,7 @@ import { buildCanonicalPath, buildPageTitle } from '../../../utils/routes/genera
 import { PUNE_SECTORS } from '../../../data/pune-sectors';
 
 const schemaOptions = {
-  pageUrl: `https://www.theaavro.com${buildCanonicalPath(entry.sector, entry.development)}`,
+  pageUrl: `https://theaavro.in${buildCanonicalPath(entry.sector, entry.development)}`,
   pageName: buildPageTitle(entry, 'The Aavro'),
   pageDescription: entry.metaDescription,
   pageType: 'FAQPage' as const,
@@ -1114,10 +1114,10 @@ const schemaOptions = {
   knowsAbout: entry.knowsAbout,
   faq: entry.faq,
   breadcrumbs: [
-    { name: 'Home', url: 'https://www.theaavro.com' },
-    { name: 'Private Residences', url: 'https://www.theaavro.com/private-residences' },
-    { name: PUNE_SECTORS[entry.sector as keyof typeof PUNE_SECTORS].name, url: `https://www.theaavro.com/private-residences/${entry.sector}` },
-    { name: entry.h1, url: `https://www.theaavro.com${buildCanonicalPath(entry.sector, entry.development)}` },
+    { name: 'Home', url: 'https://theaavro.in' },
+    { name: 'Private Residences', url: 'https://theaavro.in/private-residences' },
+    { name: PUNE_SECTORS[entry.sector as keyof typeof PUNE_SECTORS].name, url: `https://theaavro.in/private-residences/${entry.sector}` },
+    { name: entry.h1, url: `https://theaavro.in${buildCanonicalPath(entry.sector, entry.development)}` },
   ],
 };
 ```
@@ -1409,7 +1409,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await entry.render();
-const pageUrl = `https://www.theaavro.com/curated-spaces/${entry.slug}`;
+const pageUrl = `https://theaavro.in/curated-spaces/${entry.slug}`;
 
 const schema = {
   pageUrl,
@@ -1423,8 +1423,8 @@ const schema = {
     location: entry.data.location,
   },
   breadcrumbs: [
-    { name: 'Home', url: 'https://www.theaavro.com' },
-    { name: 'Curated Spaces', url: 'https://www.theaavro.com/curated-spaces' },
+    { name: 'Home', url: 'https://theaavro.in' },
+    { name: 'Curated Spaces', url: 'https://theaavro.in/curated-spaces' },
     { name: entry.data.title, url: pageUrl },
   ],
 };
@@ -1451,7 +1451,7 @@ export function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const pageUrl = `https://www.theaavro.com${buildCanonicalPath(entry.sector, entry.development)}`;
+const pageUrl = `https://theaavro.in${buildCanonicalPath(entry.sector, entry.development)}`;
 const sectorMeta = PUNE_SECTORS[entry.sector as keyof typeof PUNE_SECTORS];
 
 const schema = {
@@ -1465,9 +1465,9 @@ const schema = {
   knowsAbout: entry.knowsAbout,
   faq: entry.faq,
   breadcrumbs: [
-    { name: 'Home', url: 'https://www.theaavro.com' },
-    { name: 'Private Residences', url: 'https://www.theaavro.com/private-residences' },
-    { name: sectorMeta.name, url: `https://www.theaavro.com/private-residences/${entry.sector}` },
+    { name: 'Home', url: 'https://theaavro.in' },
+    { name: 'Private Residences', url: 'https://theaavro.in/private-residences' },
+    { name: sectorMeta.name, url: `https://theaavro.in/private-residences/${entry.sector}` },
     { name: entry.h1, url: pageUrl },
   ],
 };
@@ -1556,7 +1556,7 @@ export default async function LocalLandingPage({ params }: PageProps) {
   const entry = localLandings.find((e) => e.sector === sector && e.development === development);
   if (!entry || !(sector in PUNE_SECTORS)) notFound();
 
-  const pageUrl = `https://www.theaavro.com/private-residences/${sector}/${development}`;
+  const pageUrl = `https://theaavro.in/private-residences/${sector}/${development}`;
   const sectorMeta = PUNE_SECTORS[sector as PuneSectorSlug];
 
   const schema = buildSchemaGraph({
@@ -1570,9 +1570,9 @@ export default async function LocalLandingPage({ params }: PageProps) {
     knowsAbout: entry.knowsAbout,
     faq: entry.faq,
     breadcrumbs: [
-      { name: 'Home', url: 'https://www.theaavro.com' },
-      { name: 'Private Residences', url: 'https://www.theaavro.com/private-residences' },
-      { name: sectorMeta.name, url: `https://www.theaavro.com/private-residences/${sector}` },
+      { name: 'Home', url: 'https://theaavro.in' },
+      { name: 'Private Residences', url: 'https://theaavro.in/private-residences' },
+      { name: sectorMeta.name, url: `https://theaavro.in/private-residences/${sector}` },
       { name: entry.h1, url: pageUrl },
     ],
   });
@@ -1861,7 +1861,7 @@ Narrative body copy in Markdown. Use **bold** sparingly. Let photography carry t
   "tagline": "Interior architecture & bespoke craftsmanship",
   "wordmark": "The Aavro",
   "contact": {
-    "email": "enquiries@theaavro.com",
+    "email": "theaavro@gmail.com",
     "phone": "+91 20 XXXX XXXX",
     "address": "North Main Road, Koregaon Park, Pune 411001"
   },
@@ -2031,7 +2031,7 @@ For a luxury studio updating monthly, **Option A or B is sufficient**.
 - [ ] `@graph` JSON-LD validates: LocalBusiness, InteriorDesign Service, CreativeWork, Product, FAQPage.
 - [ ] OG previews render correctly on LinkedIn and WhatsApp.
 - [ ] Content editing documented in `CONTENT.md`.
-- [ ] Production deployed at `theaavro.com` with HTTPS.
+- [ ] Production deployed at `theaavro.in` with HTTPS.
 
 ---
 

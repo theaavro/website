@@ -1,0 +1,140 @@
+---
+import LocalLandingLayout from '../../layouts/LocalLandingLayout.astro';
+import LocalLandingHero from '../../components/local-landing/LocalLandingHero.astro';
+import FAQEditorial from '../../components/editorial/FAQEditorial.astro';
+import CtaPair from '../../components/layout/CtaPair.astro';
+import Link from '../../components/layout/Link.astro';
+import { buildPageMetadata, PUNE_GEOGRAPHIC_META, SITE_URL } from '../../utils/routes/metadata';
+import { PUNE_SECTORS } from '../../data/pune-sectors';
+
+const meta = buildPageMetadata(
+  {
+    title: 'Interior Designer in Pune for Private Residences | The Aavro',
+    description:
+      'The Aavro is a Pune interior design studio for private residences, custom woodwork, apartment planning, and bespoke homes across the city.',
+    geographic: PUNE_GEOGRAPHIC_META,
+  },
+  '/private-residences'
+);
+
+const schema = {
+  pageUrl: `${SITE_URL}/private-residences`,
+  pageName: meta.title,
+  pageDescription: meta.description,
+  pageType: 'CollectionPage' as const,
+  serviceName: 'Interior Designer in Pune for Private Residences',
+  serviceDescription:
+    'Interior design in Pune for private residences, including apartments, villas, custom woodwork, wardrobes, kitchens, and built-in furniture.',
+  faq: [
+    {
+      question: 'Do you work only on homes in Pune?',
+      answer:
+        'The Aavro works on private homes and selected commercial spaces in Pune, with a strong focus on interior design, custom woodwork, and spaces shaped around daily use.',
+    },
+    {
+      question: 'Which Pune neighbourhoods do you work in?',
+      answer:
+        'We work across Pune and the surrounding region, including neighbourhoods such as Koregaon Park, Kalyani Nagar, Baner, and Kharadi.',
+    },
+  ],
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Private Residences', url: `${SITE_URL}/private-residences` },
+  ],
+};
+---
+
+<LocalLandingLayout meta={meta} schema={schema}>
+  <LocalLandingHero
+    overline="Private residences · Pune"
+    headline="Interior design for private residences in Pune."
+    intro="The Aavro designs homes in Pune through spatial planning, material clarity, and custom woodwork built for the way each space is actually lived in."
+    imageAlt="Interior planning and custom woodwork for Pune residences"
+  >
+    <p class="text-body measure" style="margin-top: var(--space-4);">
+      We work on apartments, family homes, and select villas where layout, storage, light, and
+      built-in elements need to be resolved as one design problem rather than a list of products.
+    </p>
+  </LocalLandingHero>
+
+  <section class="section theme-light section--compact" aria-labelledby="pune-residential-services">
+    <div class="container reveal">
+      <h2 id="pune-residential-services" class="text-display-md">What we can shape in Pune homes</h2>
+      <div class="measure text-body" style="margin-top: var(--space-4);">
+        <p>
+          Our residential work in Pune can include interior design, custom kitchens, wardrobes,
+          cabinetry, vanities, dining and study areas, timber wall treatments, and furniture
+          designed for the room it belongs to.
+        </p>
+        <p style="margin-top: var(--space-4);">
+          When steel, glass, stone, or selected ready-made pieces make better sense for cost,
+          durability, or lead time, we specify them clearly and source them transparently.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-light section--compact" aria-labelledby="pune-sectors-heading">
+    <div class="container">
+      <h2 id="pune-sectors-heading" class="text-display-md">Pune neighbourhoods we have shaped for</h2>
+      <div class="local-sector-grid" style="margin-top: var(--space-6);">
+        {
+          PUNE_SECTORS.map((sector) => (
+            <article class="local-sector-card reveal">
+              <p class="text-overline">{sector.name}</p>
+              <h3 class="local-sector-card__title">
+                <a href={`/private-residences/${sector.slug}`}>{sector.headline}</a>
+              </h3>
+              <p class="text-body">{sector.intro}</p>
+              <p class="local-sector-card__link">
+                <Link href={`/private-residences/${sector.slug}`}>Explore {sector.name} →</Link>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <FAQEditorial items={schema.faq} />
+
+  <section class="section theme-dark section--compact">
+    <div class="container reveal">
+      <CtaPair
+        inverse
+        primary={{ href: '/private-enquiry', label: 'Book a consultation →' }}
+        secondary={{ href: '/curated-spaces', label: 'See curated spaces →' }}
+      />
+    </div>
+  </section>
+</LocalLandingLayout>
+
+<style>
+  .local-sector-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  .local-sector-card {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    padding: var(--space-5);
+    background: color-mix(in srgb, var(--color-alabaster) 92%, white);
+  }
+
+  .local-sector-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-display-sm);
+    font-weight: 300;
+    margin-top: var(--space-2);
+  }
+
+  .local-sector-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .local-sector-card__link {
+    margin-top: var(--space-4);
+  }
+ </style>

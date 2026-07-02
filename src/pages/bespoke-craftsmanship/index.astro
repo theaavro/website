@@ -11,8 +11,9 @@ const pieces = await getCollection('bespoke-craftsmanship');
 
 const meta = buildPageMetadata(
   {
-    title: `Bespoke Craftsmanship — ${STUDIO_NAME}`,
-    description: copy.intro,
+    title: `Custom Furniture & Woodwork in Pune | ${STUDIO_NAME}`,
+    description:
+      'Explore custom furniture, cabinetry, wardrobes, counters, and on-site woodwork designed for Pune homes and commercial interiors.',
   },
   '/bespoke-craftsmanship'
 );
@@ -22,6 +23,9 @@ const schema = {
   pageName: meta.title,
   pageDescription: meta.description,
   pageType: 'CollectionPage' as const,
+  serviceName: 'Custom Furniture and Woodwork in Pune',
+  serviceDescription:
+    'Custom furniture, cabinetry, wardrobes, counters, and built-in woodwork for Pune homes and commercial spaces.',
   breadcrumbs: [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Bespoke Craftsmanship', url: `${SITE_URL}/bespoke-craftsmanship` },

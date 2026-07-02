@@ -3,7 +3,7 @@ title: "Residence Study I"
 description: "An apartment that reconciles classical proportion with concealed home automation."
 featured: true
 year: 2025
-location: "Private residence"
+location: "Koregaon Park, Pune"
 sector: heritage-enclave
 diagram: plan
 knowsAbout:
@@ -14,8 +14,8 @@ testimonial:
   quote: "The woodwork feels like it was always part of the building."
   attribution: "Client"
 seo:
-  title: "Residence Study I — The Aavro"
-  description: "Interior architecture for a private residence — custom teak woodwork, lime plaster, and concealed automation."
+  title: "Residence Study I | Interior Design Project in Koregaon Park, Pune | The Aavro"
+  description: "Interior design project in Koregaon Park, Pune with custom teak woodwork, lime plaster finishes, and concealed automation."
 ---
 
 The clients asked for a home that honoured memory without pastiche. We studied ceiling heights, proportion, and the quality of afternoon light before proposing a plan that moved the primary suite to capture the best aspect.

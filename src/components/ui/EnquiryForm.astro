@@ -6,10 +6,28 @@ interface Props {
 const { submitLabel = 'Submit private enquiry' } = Astro.props;
 ---
 
-<form class="form-luxury" id="enquiry-form" name="private-enquiry" method="POST" data-netlify="true" novalidate>
+<form
+  class="form-luxury"
+  id="enquiry-form"
+  name="private-enquiry"
+  method="POST"
+  action="/private-enquiry"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  novalidate
+>
   <input type="hidden" name="form-name" value="private-enquiry" />
+  <p hidden>
+    <label>
+      Do not fill this out if you are human:
+      <input name="bot-field" autocomplete="off" />
+    </label>
+  </p>
   <p id="form-success" class="text-body" hidden role="status">
     Thank you. We will respond within two business days.
+  </p>
+  <p id="form-error" class="text-body" hidden role="alert">
+    Something went wrong while sending your enquiry. Please try again.
   </p>
 
   <div id="form-fields">
@@ -47,9 +65,13 @@ const { submitLabel = 'Submit private enquiry' } = Astro.props;
 <script>
   const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
   const success = document.getElementById('form-success');
+  const error = document.getElementById('form-error');
   const fields = document.getElementById('form-fields');
 
-  form?.addEventListener('submit', (event) => {
+  const encodeForm = (data: FormData) =>
+    new URLSearchParams([...data.entries()].map(([key, value]) => [key, String(value)])).toString();
+
+  form?.addEventListener('submit', async (event) => {
     const email = (form.querySelector('#email') as HTMLInputElement).value;
     const message = (form.querySelector('#message') as HTMLTextAreaElement).value;
 
@@ -58,10 +80,32 @@ const { submitLabel = 'Submit private enquiry' } = Astro.props;
       return;
     }
 
+    event.preventDefault();
+    error?.setAttribute('hidden', '');
+
     if (import.meta.env.DEV) {
-      event.preventDefault();
       fields?.setAttribute('hidden', '');
       success?.removeAttribute('hidden');
+      form.reset();
+      return;
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodeForm(new FormData(form)),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Netlify form submission failed: ${response.status}`);
+      }
+
+      fields?.setAttribute('hidden', '');
+      success?.removeAttribute('hidden');
+      form.reset();
+    } catch {
+      error?.removeAttribute('hidden');
     }
   });
 </script>

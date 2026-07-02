@@ -15,8 +15,13 @@ export interface PageMetadata {
   geographic?: GeographicMeta;
 }
 
-export const SITE_URL = 'https://www.theaavro.com';
+export const SITE_URL = 'https://theaavro.in';
 export const STUDIO_NAME = 'The Aavro';
+export const PUNE_GEOGRAPHIC_META: GeographicMeta = {
+  placename: 'Pune, Maharashtra',
+  position: '18.5204;73.8567',
+  region: 'IN-MH',
+};
 
 export function buildCanonicalUrl(path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
@@ -36,6 +41,6 @@ export function buildPageMetadata(
     ogType: partial.ogType ?? 'website',
     locale: 'en_IN',
     noindex: partial.noindex ?? false,
-    geographic: partial.geographic,
+    geographic: partial.geographic ?? PUNE_GEOGRAPHIC_META,
   };
 }

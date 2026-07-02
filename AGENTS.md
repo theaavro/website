@@ -12,8 +12,7 @@ Guidance for AI coding agents working in this repository.
 | **Geography** | Pune first; expanding to nearby cities |
 | **USP** | Timber woodwork built on-site; steel and glass specified and sourced transparently |
 | **Tone** | Quiet luxury — marketing copy, not spec sheets. No fake stats. Simple words (prefer **woodwork** over joinery, **millwork** only where established) |
-| **Production domain** | `https://www.theaavro.com` |
-| **Preview deploy** | GitHub Pages at `https://theaavro.github.io/website/` |
+| **Production domain** | `https://theaavro.in` |
 
 Static **Astro 5** site. No runtime backend — enquiry form posts to Netlify Forms (`data-netlify="true"`).
 
@@ -65,7 +64,6 @@ public/
   images/gallery/     # Static gallery placeholders (swap for JPEG/WebP later)
 scripts/
   verify-build.mjs    # Post-build route + home structure checks
-.github/workflows/deploy.yml   # CI: build with ASTRO_BASE=/website → GitHub Pages
 ```
 
 ## Routes (nav)
@@ -106,11 +104,9 @@ Colors: CSS variables in `src/styles/tokens.css`. Keep `story-svg.ts` / `diagram
 
 ## Build & deploy
 
-**Local / production (`theaavro.com`):** default `astro.config.mjs` — `site` + `base: '/'`.
+**Local / production (`theaavro.in`):** default `astro.config.mjs` — `site` + `base: '/'`.
 
-**GitHub Pages (CI):** workflow sets `ASTRO_SITE=https://theaavro.github.io` and `ASTRO_BASE=/website`. Do not hardcode `/website` in source — Astro `base` handles asset paths.
-
-Output: `dist/` (static). CI runs `npm run test` on every push/PR; deploys to Pages on push to `main`.
+Output: `dist/` (static). Run `npm run test` before shipping deploy-related changes.
 
 ## Conventions
 
